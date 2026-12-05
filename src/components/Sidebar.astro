@@ -1,11 +1,12 @@
 ---
 import site from '../data/site.json';
-import posts from '../data/posts.json';
+import { getPosts } from '../lib/posts.js';
 import team from '../data/team.json';
 import Avatar from './Avatar.astro';
 
+const posts = await getPosts();
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const updates = sorted.slice(0, 5);
+const updates = sorted.slice(0, 8);
 const counts = Object.fromEntries(site.categories.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
 const founder = team.find((m) => m.role.includes('Founder')) || team[0];
 ---
@@ -20,9 +21,16 @@ const founder = team.find((m) => m.role.includes('Founder')) || team[0];
 
   <section class="widget">
     <h2>Latest Updates</h2>
-    <ul class="updates compact">
-      {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
-    </ul>
+    <div class="updates-scroll" style={`--dur:${updates.length * 4}s`}>
+      <div class="updates-move">
+        <ul class="updates compact">
+          {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+        </ul>
+        <ul class="updates compact dup" aria-hidden="true">
+          {updates.map((p) => <li><a href={`/${p.slug}/`} tabindex="-1">{p.title}</a></li>)}
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section class="widget wa">

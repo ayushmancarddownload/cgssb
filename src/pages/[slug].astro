@@ -4,13 +4,16 @@ import PostTable from '../components/PostTable.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Avatar from '../components/Avatar.astro';
 import site from '../data/site.json';
-import posts from '../data/posts.json';
+import { getPosts } from '../lib/posts.js';
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import pages from '../data/pages.json';
 import team from '../data/team.json';
 import { fmtDate } from '../lib/format.js';
 import { personNode, personId, breadcrumbNode, orgId } from '../lib/schema.js';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const posts = await getPosts();
   return [
     ...site.categories.map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', item: p } })),
@@ -19,9 +22,13 @@ export function getStaticPaths() {
 }
 
 const { kind, item } = Astro.props;
+const posts = await getPosts();
+const Content = kind === 'post' ? (await render(item.entry)).Content : null;
 const origin = Astro.site.origin;
 const path = Astro.url.pathname;
 const url = new URL(path, Astro.site).href;
+const ogCover = kind === 'post' && item.cover ? await getImage({ src: item.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
+const ogImageUrl = ogCover ? new URL(ogCover.src, Astro.site).href : (kind === 'post' && item.coverUrl ? item.coverUrl : undefined);
 
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const cat = kind === 'post' ? site.categories.find((c) => c.slug === item.category) : null;
@@ -42,10 +49,10 @@ if (kind === 'post') {
     headline: item.title,
     description: item.summary,
     datePublished: item.date,
-    dateModified: item.date,
+    dateModified: item.updated,
     inLanguage: 'hi-IN',
     articleSection: cat.title,
-    image: [`${origin}/og-image.png`],
+    image: [ogImageUrl || `${origin}/og-image.png`],
     author: { '@id': personId(origin, author.id) },
     publisher: { '@id': orgId(origin) },
     isPartOf: { '@id': `${url}#webpage` },
@@ -57,7 +64,7 @@ const pageType = kind === 'category' ? 'CollectionPage' : kind === 'page' ? item
 const description = kind === 'post' ? item.summary : undefined;
 const c = site.contact;
 ---
-<Base title={item.title} description={description} schema={schema} pageType={pageType} ogType={kind === 'post' ? 'article' : 'website'}>
+<Base title={item.title} description={description} schema={schema} pageType={pageType} image={ogImageUrl} ogType={kind === 'post' ? 'article' : 'website'}>
   <main id="content">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -80,13 +87,25 @@ const c = site.contact;
         <div class="layout">
           <div>
             <article class="panel article">
+              <a class="chip cat-chip" href={`/${cat.slug}/`}>{cat.label}</a>
               <h1>{item.title}</h1>
-              <div class="meta">
-                <span>{fmtDate(item.date)}</span>
-                <a class="chip" href={`/${cat.slug}/`}>{cat.label}</a>
+              <div class="meta byline">
                 <span>By <a href={`/editorial-team/#${author.id}`}>{author.name}</a></span>
+                <span aria-hidden="true">|</span>
+                <span>On {fmtDate(item.date)}</span>
               </div>
-              <p>{item.summary}</p>
+              {(item.cover || item.coverUrl) && (
+                <figure class="post-cover">
+                  {item.cover
+                    ? <Image src={item.cover} alt={item.imageAlt || item.title} width={900} loading="eager" fetchpriority="high" />
+                    : <img src={item.coverUrl} alt={item.imageAlt || item.title} width="900" height="506" loading="eager" fetchpriority="high" decoding="async" />}
+                </figure>
+              )}
+              <a class="wa-bar" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M14 33l1.6-5.2A10.5 10.5 0 1 1 19.4 31.6z" fill="#1fa855"/></svg>
+                <span>Join WhatsApp</span><span class="wa-join">Join</span>
+              </a>
+              <div class="prose"><Content /></div>
               <p>
                 <a class="btn amber" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + url)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
               </p>

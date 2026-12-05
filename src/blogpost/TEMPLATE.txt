@@ -1,0 +1,33 @@
+# Nayi post ka template
+# 1. Is poore text ko copy karke src/blogpost/post/ me  <post-ka-url>.md  naam se save karein
+#    (file ka naam hi URL banega, jaise  cg-vyapam-bharti-2026.md  ->  exmppr.in/cg-vyapam-bharti-2026/ )
+# 2. Image ho to src/blogpost/postimg/ me usi naam se rakhein:  cg-vyapam-bharti-2026.jpg  (ya .png/.webp)
+#    Image automatically mil jaati hai, frontmatter me kuch likhna nahi padta.
+# 3. Alag naam ki image ya kisi website ka image link chahiye to neeche  image:  me likhein
+#    (image post ke sabse upar, title ke theek niche dikhti hai)
+
+---
+title: "Post ka poora title"
+summary: "2-3 line ka chhota description (search aur WhatsApp share me dikhta hai)"
+date: 2026-12-05
+category: recruitment
+author: niraj-sidar
+# image: "alag-naam.jpg"          <- postimg folder ki file
+# image: "https://site.com/photo.jpg"   <- ya seedha image ka link
+# imageAlt: "Image ka description"
+# updated: 2026-12-06
+# draft: true     <- true karne par post site par nahi dikhegi
+---
+
+Yahan se post ka content likhein (Markdown).
+
+## Heading
+
+- point 1
+- point 2
+
+| Column 1 | Column 2 |
+|----------|----------|
+| data     | data     |
+
+[Official Website](https://example.com)

@@ -4,8 +4,9 @@ import Ticker from '../components/Ticker.astro';
 import PostTable from '../components/PostTable.astro';
 import Sidebar from '../components/Sidebar.astro';
 import site from '../data/site.json';
-import posts from '../data/posts.json';
+import { getPosts } from '../lib/posts.js';
 
+const posts = await getPosts();
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const flash = sorted.slice(0, 5);
 ---

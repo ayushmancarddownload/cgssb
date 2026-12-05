@@ -11,16 +11,27 @@ npm run build    # dist/ folder banta hai (deploy ke liye)
 - `astro.config.mjs` -> `site:` me apna domain daalein
 - `public/robots.txt` -> sitemap URL me apna domain daalein
 - `src/data/site.json` -> menu, quick links, footer, contact, WhatsApp link
-- `src/data/posts.json` -> nayi post yahan add karein (`slug`, `category`, `date`, `title`, `summary`)
+- `src/blogpost/post/` -> har post ek `.md` file (neeche dekhein)
 - `src/data/pages.json` -> About, Contact, Privacy jaise pages
 - `src/styles/global.css` -> colors upar `:root` me hain
 
 Category slugs: chhattisgarh-gk, recruitment, previous-year-question-papers,
 current-affairs, admit-card, syllabus, mock-test
 
-## Team photo aur naya post
-- Team ki photo -> `public/team/` folder me `niraj-sidar.jpg`, `anita-sidar.jpg` rakhein (square, ~500x500)
-- Team ka bio/education/expertise -> `src/data/team.json`
-- Nayi post -> `src/data/posts.json` ke andar sabse upar naya object add karein:
-  `{ "slug": "...", "category": "...", "date": "YYYY-MM-DD", "title": "...", "summary": "...", "author": "niraj-sidar" }`
-  (`author` na likhein to Anita Sidar default hai)
+## Nayi post kaise dalein (sirf file daalni hai)
+```
+src/blogpost/
+  post/      <- yahan  post-ka-naam.md  daalein
+  postimg/   <- yahan  post-ka-naam.jpg  daalein (same naam = image khud judegi)
+  TEMPLATE.txt   <- copy karne ke liye template
+```
+- Post ka URL file ke naam se banta hai: `cg-bharti-2026.md` -> `/cg-bharti-2026/`
+- Md file ke upar frontmatter me `title`, `summary`, `date`, `category`, `author` likhein
+- Post apne aap homepage, Latest Updates, FLASH ticker, category page, search aur sitemap me aa jaati hai
+- Image post ke sabse upar (title ke niche) dikhti hai. Alag naam ki ho to frontmatter me `image: "file.jpg"`, ya seedha link `image: "https://site.com/photo.jpg"`; post ke beech me image: `![alt](../postimg/file.jpg)`
+- `draft: true` likhne par post chhupi rehti hai
+- Phir `npm run build` (ya Git push) karein
+
+## Team photo
+- `public/team/niraj-sidar.jpg`, `public/team/anita-sidar.jpg` (square ~500x500)
+- Bio/education/expertise -> `src/data/team.json`

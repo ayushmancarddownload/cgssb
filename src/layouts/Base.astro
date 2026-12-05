@@ -18,13 +18,14 @@ const {
   description = site.description,
   schema = [],
   pageType = 'WebPage',
-  ogType = 'website'
+  ogType = 'website',
+  image
 } = Astro.props;
 
 const origin = Astro.site.origin;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = `${origin}/og-image.png`;
+const ogImage = image || `${origin}/og-image.png`;
 
 const graph = [
   orgNode(origin),

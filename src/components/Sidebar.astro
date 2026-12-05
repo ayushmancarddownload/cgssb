@@ -1,0 +1,46 @@
+---
+import site from '../data/site.json';
+import posts from '../data/posts.json';
+import team from '../data/team.json';
+
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const updates = sorted.slice(0, 8);
+const counts = Object.fromEntries(site.categories.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
+---
+<aside class="sidebar" aria-label="Sidebar">
+  <section class="widget">
+    <h2>Latest Updates</h2>
+    <ul class="updates">
+      {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="widget wa">
+    <svg class="wa-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1fa855"/><path d="M14 33l1.6-5.2A10.5 10.5 0 1 1 19.4 31.6z" fill="#fff"/><path d="M20 19.5c.4 3 3.4 6 6.5 6.6l1.6-1.8-2.6-1.3-1 .9c-1-.4-2.2-1.6-2.6-2.6l.9-1-1.3-2.6z" fill="#1fa855"/></svg>
+    <h2>Join WhatsApp Group</h2>
+    <p>Get Instant Job Alerts!</p>
+    <a class="btn" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Join Now</a>
+  </section>
+
+  <section class="widget">
+    <h2>Popular Categories</h2>
+    <ul class="cats">
+      {site.categories.map((c) => (
+        <li><a href={`/${c.slug}/`}><span>{c.label}</span><span class="count">{counts[c.slug]}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="widget">
+    <h2>Editorial Team</h2>
+    <ul class="team-mini">
+      {team.map((m) => (
+        <li>
+          <span class={`avatar ${m.color}`} aria-hidden="true">{m.initials}</span>
+          <div><strong>{m.name}</strong><span>{m.role}</span></div>
+        </li>
+      ))}
+    </ul>
+    <p class="widget-foot"><a href="/editorial-team/">पूरी टीम देखें</a></p>
+  </section>
+</aside>

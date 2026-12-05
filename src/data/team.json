@@ -1,0 +1,20 @@
+[
+  {
+    "id": "niraj-sidar",
+    "name": "Niraj Sidar",
+    "role": "CEO & Founder",
+    "group": "Leadership",
+    "initials": "NS",
+    "color": "teal",
+    "bio": "exmppr के संस्थापक। वेबसाइट, प्रकाशन नीति और कंटेंट की गुणवत्ता की ज़िम्मेदारी इन्हीं के पास है।"
+  },
+  {
+    "id": "anita-sidar",
+    "name": "Anita Sidar",
+    "role": "Author",
+    "group": "Authors",
+    "initials": "AS",
+    "color": "amber",
+    "bio": "exmppr पर भर्ती, परीक्षा और GK से जुड़ी पोस्ट व स्टडी मटेरियल लिखती हैं।"
+  }
+]

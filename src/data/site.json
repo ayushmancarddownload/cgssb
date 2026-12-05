@@ -1,7 +1,9 @@
 {
-  "name": "CGSSB",
-  "tagline": "Chhattisgarh Staff Selection Board Notification",
-  "description": "छत्तीसगढ़ कर्मचारी चयन मण्डल (CGSSB) की भर्ती, एडमिट कार्ड, रिजल्ट, सिलेबस, पुराने प्रश्न पत्र और छत्तीसगढ़ GK की ताज़ा जानकारी।",
+  "name": "exmppr",
+  "domain": "exmppr.in",
+  "tagline": "Chhattisgarh Jobs, Admit Cards & Exam Preparation",
+  "heroTitle": "छत्तीसगढ़ भर्ती, एडमिट कार्ड और परीक्षा तैयारी",
+  "description": "exmppr पर छत्तीसगढ़ की भर्ती, एडमिट कार्ड, रिजल्ट, सिलेबस, पुराने प्रश्न पत्र और छत्तीसगढ़ GK की ताज़ा जानकारी आधिकारिक स्रोतों के आधार पर।",
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "Chhattisgarh GK", "href": "/chhattisgarh-gk/" },
@@ -23,33 +25,31 @@
   ],
   "quickLinks": [
     { "label": "CGSSB Profile Login", "href": "https://vyapamprofile.cgstate.gov.in/online/", "external": true },
-    { "label": "समूह 02 संक्षिप्त विज्ञापन जारी", "href": "https://vyapamcg.cgstate.gov.in/", "external": true },
+    { "label": "समूह 02 संक्षिप्त विज्ञापन", "href": "https://vyapamcg.cgstate.gov.in/", "external": true },
     { "label": "RESULT", "href": "https://vyapamcg.cgstate.gov.in/Post?PostID=RESULT", "external": true },
-    { "label": "CGSSB Exam Calendar", "href": "/cgssb-exam-calendar-2027/" },
+    { "label": "Exam Calendar 2027", "href": "/cgssb-exam-calendar-2027/" },
     { "label": "नौकरी भर्ती", "href": "/recruitment/" },
-    { "label": "CGSSB Group 2 Recruitment", "href": "/recruitment/" },
+    { "label": "Group 2 Recruitment", "href": "/recruitment/" },
     { "label": "Syllabus", "href": "/syllabus/" },
     { "label": "पुराने प्रश्न पत्र", "href": "/previous-year-question-papers/" }
   ],
-  "whatsappUrl": "https://www.whatsapp.com/channel/0029VaI5pn0HFxP2PkcmGF1A",
-  "about": "हमारी टीम में छत्तीसगढ़ की प्रतियोगी परीक्षाओं के अनुभवी शिक्षक और विषय विशेषज्ञ शामिल हैं। हम छात्रों तक सही जानकारी पहुँचाने के लिए आधिकारिक सरकारी स्रोतों से डेटा एकत्र करते हैं और गहन जांच-परख के बाद ही हर अपडेट व स्टडी मटेरियल पब्लिश करते हैं।",
+  "whatsappUrl": "https://wa.me/916264714354",
+  "about": "exmppr छत्तीसगढ़ की सरकारी भर्ती और परीक्षा से जुड़ी जानकारी आधिकारिक स्रोतों से लेकर सरल भाषा में पेश करता है। आवेदन करने से पहले हमेशा आधिकारिक अधिसूचना ज़रूर जाँचें।",
   "contact": {
-    "email": "cgssb05@gmail.com",
-    "whatsapp": "91 9109266750",
-    "address": "Chhattisgarh Kawardha"
+    "email": "support@exmppr.in",
+    "phone": "+91 6264714354",
+    "phoneTel": "+916264714354",
+    "address": "Raigarh, Chhattisgarh",
+    "city": "Raigarh",
+    "region": "Chhattisgarh",
+    "country": "IN"
   },
   "footerLinks": [
     { "label": "About Us", "href": "/about-us/" },
+    { "label": "Editorial Team", "href": "/editorial-team/" },
     { "label": "Contact us", "href": "/contact-us/" },
     { "label": "Disclaimer", "href": "/disclaimer/" },
     { "label": "Privacy Policy", "href": "/privacy-policy/" },
     { "label": "Terms and conditions", "href": "/terms-and-conditions/" }
-  ],
-  "social": [
-    { "label": "Facebook", "href": "https://www.facebook.com" },
-    { "label": "WhatsApp", "href": "https://www.whatsapp.com/channel/0029VaI5pn0HFxP2PkcmGF1A" },
-    { "label": "LinkedIn", "href": "https://in.linkedin.com" },
-    { "label": "YouTube", "href": "https://www.youtube.com/@ALLGK" },
-    { "label": "Telegram", "href": "https://t.me/CgnewVacancy" }
   ]
 }

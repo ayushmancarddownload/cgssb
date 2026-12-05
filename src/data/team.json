@@ -6,7 +6,24 @@
     "group": "Leadership",
     "initials": "NS",
     "color": "teal",
-    "bio": "exmppr के संस्थापक। वेबसाइट, प्रकाशन नीति और कंटेंट की गुणवत्ता की ज़िम्मेदारी इन्हीं के पास है।"
+    "photo": "/team/niraj-sidar.jpg",
+    "shortBio": "exmppr के संस्थापक। वेबसाइट, प्रकाशन नीति और कंटेंट की गुणवत्ता की ज़िम्मेदारी इन्हीं के पास है।",
+    "bio": [
+      "Niraj Sidar exmppr के संस्थापक हैं। वे छत्तीसगढ़ के निवासी हैं और छत्तीसगढ़ की भर्ती, एडमिट कार्ड, सिलेबस और परीक्षा तैयारी की जानकारी एक ही जगह सरल हिंदी में पहुँचाने के उद्देश्य से इस वेबसाइट को चलाते हैं।",
+      "वेबसाइट की तकनीकी बनावट, प्रकाशन नीति और हर पोस्ट की गुणवत्ता की अंतिम ज़िम्मेदारी इन्हीं की है। पोस्ट प्रकाशित होने से पहले तिथि, पात्रता और आधिकारिक लिंक की जाँच करना इनकी प्राथमिकता है।"
+    ],
+    "education": [
+      "M.A. (2022), Mahatma Gandhi Arts & Science College, Kharsia",
+      "B.Sc. (2018), Mahatma Gandhi Arts & Science College, Kharsia",
+      "ITI COPA (2019), Govt. ITI, Kharsia"
+    ],
+    "expertise": [
+      "Web Development",
+      "SEO & Content Strategy",
+      "Publishing Policy",
+      "Chhattisgarh Exams"
+    ],
+    "location": "छत्तीसगढ़, भारत"
   },
   {
     "id": "anita-sidar",
@@ -15,6 +32,17 @@
     "group": "Authors",
     "initials": "AS",
     "color": "amber",
-    "bio": "exmppr पर भर्ती, परीक्षा और GK से जुड़ी पोस्ट व स्टडी मटेरियल लिखती हैं।"
+    "photo": "/team/anita-sidar.jpg",
+    "shortBio": "exmppr पर भर्ती, परीक्षा और GK से जुड़ी पोस्ट व स्टडी मटेरियल लिखती हैं।",
+    "bio": [
+      "Anita Sidar exmppr की लेखिका हैं। वे छत्तीसगढ़ की भर्ती सूचनाएँ, एडमिट कार्ड अपडेट, परीक्षा से जुड़ी पोस्ट और GK स्टडी मटेरियल तैयार करती हैं।",
+      "हर पोस्ट लिखते समय वे आधिकारिक अधिसूचना को आधार बनाती हैं, ताकि पाठकों को सही और समझने में आसान जानकारी मिले।"
+    ],
+    "expertise": [
+      "Recruitment Updates",
+      "Admit Card & Syllabus",
+      "Chhattisgarh GK"
+    ],
+    "location": "छत्तीसगढ़, भारत"
   }
 ]

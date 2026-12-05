@@ -11,7 +11,9 @@ export function personNode(origin, m) {
     '@id': personId(origin, m.id),
     name: m.name,
     jobTitle: m.role,
+    description: m.shortBio,
     url: personId(origin, m.id),
+    ...(m.expertise ? { knowsAbout: m.expertise } : {}),
     worksFor: { '@id': orgId(origin) }
   };
 }

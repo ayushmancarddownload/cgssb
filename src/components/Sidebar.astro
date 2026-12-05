@@ -2,15 +2,25 @@
 import site from '../data/site.json';
 import posts from '../data/posts.json';
 import team from '../data/team.json';
+import Avatar from './Avatar.astro';
 
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const updates = sorted.slice(0, 8);
+const updates = sorted.slice(0, 5);
 const counts = Object.fromEntries(site.categories.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
+const founder = team.find((m) => m.role.includes('Founder')) || team[0];
 ---
 <aside class="sidebar" aria-label="Sidebar">
+  <section class="widget founder">
+    <Avatar member={founder} size="xl" />
+    <h2>{founder.name}</h2>
+    <p class="founder-role">{founder.role}</p>
+    <p class="founder-bio">{founder.shortBio}</p>
+    <a class="btn" href={`/editorial-team/#${founder.id}`}>पूरा प्रोफाइल पढ़ें</a>
+  </section>
+
   <section class="widget">
     <h2>Latest Updates</h2>
-    <ul class="updates">
+    <ul class="updates compact">
       {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
     </ul>
   </section>
@@ -29,18 +39,5 @@ const counts = Object.fromEntries(site.categories.map((c) => [c.slug, posts.filt
         <li><a href={`/${c.slug}/`}><span>{c.label}</span><span class="count">{counts[c.slug]}</span></a></li>
       ))}
     </ul>
-  </section>
-
-  <section class="widget">
-    <h2>Editorial Team</h2>
-    <ul class="team-mini">
-      {team.map((m) => (
-        <li>
-          <span class={`avatar ${m.color}`} aria-hidden="true">{m.initials}</span>
-          <div><strong>{m.name}</strong><span>{m.role}</span></div>
-        </li>
-      ))}
-    </ul>
-    <p class="widget-foot"><a href="/editorial-team/">पूरी टीम देखें</a></p>
   </section>
 </aside>

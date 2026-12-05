@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostTable from '../components/PostTable.astro';
 import Sidebar from '../components/Sidebar.astro';
+import Avatar from '../components/Avatar.astro';
 import site from '../data/site.json';
 import posts from '../data/posts.json';
 import pages from '../data/pages.json';
@@ -90,10 +91,10 @@ const c = site.contact;
                 <a class="btn amber" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + url)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
               </p>
               <div class="author-box">
-                <span class={`avatar lg ${author.color}`} aria-hidden="true">{author.initials}</span>
+                <Avatar member={author} size="lg" />
                 <div>
                   <strong><a href={`/editorial-team/#${author.id}`}>{author.name}</a></strong> · {author.role}
-                  <p>{author.bio}</p>
+                  <p>{author.shortBio}</p>
                 </div>
               </div>
             </article>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import team from '../data/team.json';
+import Avatar from '../components/Avatar.astro';
 import { personNode, breadcrumbNode } from '../lib/schema.js';
 
 const origin = Astro.site.origin;
@@ -29,14 +30,31 @@ const schema = [
             <h2 class="section-title">{g}</h2>
             <div class="team-grid">
               {team.filter((m) => m.group === g).map((m) => (
-                <div class="member" id={m.id}>
-                  <span class={`avatar lg ${m.color}`} aria-hidden="true">{m.initials}</span>
-                  <div>
-                    <h3>{m.name}</h3>
-                    <div class="role">{m.role}</div>
-                    <p>{m.bio}</p>
+                <article class="member" id={m.id}>
+                  <div class="member-head">
+                    <Avatar member={m} size="xl" />
+                    <div>
+                      <h3>{m.name}</h3>
+                      <div class="role">{m.role}</div>
+                      {m.location && <div class="loc">📍 {m.location}</div>}
+                    </div>
                   </div>
-                </div>
+                  <div class="member-body">
+                    {m.bio.map((t) => <p>{t}</p>)}
+                    {m.education && (
+                      <>
+                        <h4>शिक्षा</h4>
+                        <ul>{m.education.map((e) => <li>{e}</li>)}</ul>
+                      </>
+                    )}
+                    {m.expertise && (
+                      <>
+                        <h4>विशेषज्ञता</h4>
+                        <div class="tags">{m.expertise.map((e) => <span class="tag">{e}</span>)}</div>
+                      </>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
           </section>

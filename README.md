@@ -17,3 +17,10 @@ npm run build    # dist/ folder banta hai (deploy ke liye)
 
 Category slugs: chhattisgarh-gk, recruitment, previous-year-question-papers,
 current-affairs, admit-card, syllabus, mock-test
+
+## Team photo aur naya post
+- Team ki photo -> `public/team/` folder me `niraj-sidar.jpg`, `anita-sidar.jpg` rakhein (square, ~500x500)
+- Team ka bio/education/expertise -> `src/data/team.json`
+- Nayi post -> `src/data/posts.json` ke andar sabse upar naya object add karein:
+  `{ "slug": "...", "category": "...", "date": "YYYY-MM-DD", "title": "...", "summary": "...", "author": "niraj-sidar" }`
+  (`author` na likhein to Anita Sidar default hai)

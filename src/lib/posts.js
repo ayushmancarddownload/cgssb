@@ -33,6 +33,7 @@ export async function getPosts() {
       summary: e.data.summary,
       category: e.data.category,
       author: e.data.author,
+      tags: e.data.tags,
       date: e.data.date.toISOString().slice(0, 10),
       updated: (e.data.updated || e.data.date).toISOString().slice(0, 10),
       imageAlt: e.data.imageAlt,

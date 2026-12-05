@@ -1,33 +1,95 @@
-# Nayi post ka template
-# 1. Is poore text ko copy karke src/blogpost/post/ me  <post-ka-url>.md  naam se save karein
-#    (file ka naam hi URL banega, jaise  cg-vyapam-bharti-2026.md  ->  exmppr.in/cg-vyapam-bharti-2026/ )
-# 2. Image ho to src/blogpost/postimg/ me usi naam se rakhein:  cg-vyapam-bharti-2026.jpg  (ya .png/.webp)
-#    Image automatically mil jaati hai, frontmatter me kuch likhna nahi padta.
-# 3. Alag naam ki image ya kisi website ka image link chahiye to neeche  image:  me likhein
-#    (image post ke sabse upar, title ke theek niche dikhti hai)
+# ============================================================
+#  NAYI POST KA TEMPLATE  (bharti / recruitment post ke liye)
+# ============================================================
+# 1. "---" se shuru hone wale hisse se neeche tak sab copy karein
+# 2. src/blogpost/post/ me  <post-ka-url>.md  naam se save karein
+#    (file ka naam hi URL banta hai: cg-vyapam-bharti-2026.md -> /cg-vyapam-bharti-2026/)
+# 3. Image: postimg/ me usi naam se rakhein (cg-vyapam-bharti-2026.jpg) ya image: me link dein
+# 4. Value (XX, ____) apni jaankari se badlein. Sirf official notification wali jaankari likhein.
 
 ---
-title: "Post ka poora title"
-summary: "2-3 line ka chhota description (search aur WhatsApp share me dikhta hai)"
+title: "CG Vyapam XYZ Bharti 2026: __ पदों पर भर्ती जारी, यहाँ देखें पूरी जानकारी"
+summary: "XYZ भर्ती 2026 की अधिसूचना जारी, जानिए पद, योग्यता और ऑनलाइन आवेदन प्रक्रिया"
 date: 2026-12-05
+# updated: 2026-12-10          <- post update karein to ye likhein, "Updated" dikhega
 category: recruitment
 author: niraj-sidar
-# image: "alag-naam.jpg"          <- postimg folder ki file
-# image: "https://site.com/photo.jpg"   <- ya seedha image ka link
+tags: ["cg vacancy", "recruitment"]
+# image: "https://site.com/photo.jpg"    <- ya postimg folder ki file: image: "photo.jpg"
 # imageAlt: "Image ka description"
-# updated: 2026-12-06
-# draft: true     <- true karne par post site par nahi dikhegi
+# draft: true                            <- true = post site par nahi dikhegi
 ---
 
-Yahan se post ka content likhein (Markdown).
+XYZ Bharti 2026: छत्तीसगढ़ ____ द्वारा ____ पदों पर भर्ती की अधिसूचना जारी। इच्छुक अभ्यर्थी आधिकारिक पोर्टल पर ऑनलाइन आवेदन कर सकते हैं।
 
-## Heading
+## XYZ Bharti 2026 - संक्षिप्त विवरण
 
-- point 1
-- point 2
+2-3 line me भर्ती के बारे me likhein.
 
-| Column 1 | Column 2 |
-|----------|----------|
-| data     | data     |
+## 1. महत्वपूर्ण तिथियां (Important Dates)
 
-[Official Website](https://example.com)
+| **कार्यक्रम** | **तिथि** |
+| --- | --- |
+| ऑनलाइन आवेदन शुरू | **XX नवंबर 2026** |
+| आवेदन की अंतिम तिथि | **XX दिसंबर 2026, सायं 05:00 बजे तक** |
+| प्रवेश पत्र जारी | **XX जनवरी 2027** |
+| लिखित परीक्षा | **XX जनवरी 2027** |
+
+## 2. रिक्त पदों का विवरण (Vacancy Details)
+
+| **क्र.** | **पद का नाम** | **कुल पद** |
+| --- | --- | --- |
+| 1 | पद का नाम | XX |
+| 2 | पद का नाम | XX |
+| **योग** | **कुल पद** | **XX** |
+
+## 3. शैक्षणिक योग्यता (Educational Qualification)
+
+### क. पद का नाम
+
+- **शैक्षणिक अर्हता:** ____
+- **अन्य योग्यता:** ____
+
+## 4. आयु सीमा एवं छूट (Age Limit)
+
+- **आयु गणना की तिथि:** **01 जनवरी 2026**
+- **न्यूनतम आयु:** XX वर्ष
+- **अधिकतम आयु:** XX वर्ष (नियमानुसार छूट)
+
+## 5. आवेदन शुल्क (Application Fee)
+
+- **सामान्य वर्ग:** ₹ XXX
+- **OBC:** ₹ XXX
+- **SC / ST / दिव्यांग:** ₹ XXX
+
+> **विशेष सूचना:** कोई ज़रूरी नियम या नोट यहाँ पीले बॉक्स me दिखेगा।
+
+## 6. परीक्षा पद्धति एवं चयन प्रक्रिया
+
+- **परीक्षा पद्धति:** MCQ (ऑफलाइन)
+- **नेगेटिव मार्किंग:** गलत उत्तर पर 1/4 अंक कटेगा
+- **चयन:** लिखित परीक्षा + कौशल परीक्षा
+
+## 7. ऑनलाइन आवेदन कैसे करें
+
+1. आधिकारिक वेबसाइट पर जाएं।
+2. **Online Application** टैब पर क्लिक करें और भर्ती का लिंक चुनें।
+3. नए उपयोगकर्ता **New Registration** करके प्रोफाइल बनाएं।
+4. लॉगिन करके पद चुनें और व्यक्तिगत व शैक्षणिक विवरण भरें।
+5. फोटो, हस्ताक्षर और दस्तावेज अपलोड करें।
+6. ऑनलाइन परीक्षा शुल्क का भुगतान करें।
+7. फॉर्म Preview करके Submit करें और पावती का प्रिंट निकाल लें।
+
+<div class="links-box">
+
+## महत्वपूर्ण लिंक (Important Links)
+
+- 📰 संक्षिप्त विज्ञापन [📥 डाउनलोड](https://example.com/short.pdf)
+- 📄 विस्तृत विज्ञापन [📥 डाउनलोड](https://example.com/notice.pdf)
+- 📚 पाठ्यक्रम (Syllabus) [📥 डाउनलोड](https://example.com/syllabus.pdf)
+- 💻 ऑनलाइन आवेदन करें [Apply Online ↗](https://example.com/apply)
+- 🟢 WhatsApp चैनल [Join ↗](https://example.com/whatsapp)
+
+</div>
+
+भर्ती से जुड़ा कोई सवाल हो तो हमसे संपर्क करें। पूरी जानकारी के लिए आधिकारिक अधिसूचना ज़रूर देखें।

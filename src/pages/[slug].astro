@@ -93,6 +93,7 @@ const c = site.contact;
                 <span>By <a href={`/editorial-team/#${author.id}`}>{author.name}</a></span>
                 <span aria-hidden="true">|</span>
                 <span>On {fmtDate(item.date)}</span>
+                {item.updated !== item.date && <><span aria-hidden="true">|</span><span>Updated {fmtDate(item.updated)}</span></>}
               </div>
               {(item.cover || item.coverUrl) && (
                 <figure class="post-cover">
@@ -106,6 +107,9 @@ const c = site.contact;
                 <span>Join WhatsApp</span><span class="wa-join">Join</span>
               </a>
               <div class="prose"><Content /></div>
+              {item.tags.length > 0 && (
+                <div class="post-tags">{item.tags.map((t) => <span class="tag">{t}</span>)}</div>
+              )}
               <p>
                 <a class="btn amber" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + url)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
               </p>
@@ -121,7 +125,7 @@ const c = site.contact;
               <section style="margin-top:24px">
                 <h2 class="section-title">Related Posts</h2>
                 <ul class="updates panel">
-                  {related.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+                  {related.map((p) => <li><a href={`/${p.slug}/`}>{p.title}<small class="rel-date">{fmtDate(p.date)}</small></a></li>)}
                 </ul>
               </section>
             )}

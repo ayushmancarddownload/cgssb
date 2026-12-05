@@ -30,6 +30,9 @@ src/blogpost/
 - Post apne aap homepage, Latest Updates, FLASH ticker, category page, search aur sitemap me aa jaati hai
 - Image post ke sabse upar (title ke niche) dikhti hai. Alag naam ki ho to frontmatter me `image: "file.jpg"`, ya seedha link `image: "https://site.com/photo.jpg"`; post ke beech me image: `![alt](../postimg/file.jpg)`
 - `draft: true` likhne par post chhupi rehti hai
+- `tags: ["cg vacancy"]` post ke neeche chip ban jaate hain; `updated: 2026-12-10` likhne par "Updated" tareekh dikhti hai
+- Poori bharti post ka tayyar structure `src/blogpost/TEMPLATE.txt` me hai (dates table, pad table, yogyata, aayu, shulk, steps, links box)
+- Important Links wala hara box: list ko `<div class="links-box">` aur `</div>` ke beech likhein (andar-bahar khali line zaroor rakhein)
 - Phir `npm run build` (ya Git push) karein
 
 ## Pagination

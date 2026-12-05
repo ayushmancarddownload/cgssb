@@ -19,6 +19,7 @@ const blog = defineCollection({
     author: z.string().default('anita-sidar').refine((v) => authors.includes(v), {
       message: `author galat hai. In me se ek likhein: ${authors.join(', ')}`
     }),
+    tags: z.array(z.string()).default([]),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false)

@@ -192,19 +192,37 @@ img.avatar.photo { object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 
 .wa-bar svg { width: 24px; height: 24px; flex: none; }
 .wa-bar .wa-join { margin-left: auto; background: #fff; color: var(--green); padding: 1px 14px; border-radius: 999px; font-size: .9rem; }
 .post-cover img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
-.prose { max-width: 75ch; }
-.prose h2 { font-size: 1.35rem; margin: 26px 0 8px; color: var(--teal-deep); }
-.prose h3 { font-size: 1.15rem; margin: 20px 0 6px; color: var(--teal-deep); }
+.prose { max-width: none; overflow-wrap: anywhere; }
+.prose > p:first-child { font-size: 1.04rem; color: var(--teal-deep); font-weight: 500; }
+.prose h2 { font-size: 1.3rem; margin: 28px 0 10px; padding: 6px 0 6px 12px; color: var(--teal-deep); border-left: 5px solid var(--amber); background: linear-gradient(90deg, var(--teal-soft), transparent); border-radius: 0 6px 6px 0; }
+.prose h3 { font-size: 1.12rem; margin: 20px 0 6px; color: var(--teal-deep); }
 .prose p, .prose ul, .prose ol { margin: 0 0 14px; }
 .prose ul, .prose ol { padding-left: 22px; }
-.prose li { margin: 4px 0; }
+.prose li { margin: 5px 0; }
+.prose ol { counter-reset: step; list-style: none; padding-left: 0; }
+.prose ol > li { counter-increment: step; position: relative; padding: 8px 12px 8px 46px; margin: 8px 0; background: #f6fbfa; border: 1px solid var(--line); border-radius: 8px; }
+.prose ol > li::before { content: counter(step); position: absolute; left: 10px; top: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: .85rem; }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; }
 .prose a { text-decoration: underline; }
-.prose blockquote { margin: 0 0 14px; padding: 8px 16px; border-left: 4px solid var(--amber); background: var(--amber-soft); border-radius: 0 8px 8px 0; }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 16px; max-width: 100%; }
+.prose blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 4px solid var(--amber); background: var(--amber-soft); border-radius: 0 8px 8px 0; }
+.prose blockquote p { margin: 0; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 18px; max-width: 100%; }
 .prose th { background: var(--teal); color: #fff; text-align: left; }
-.prose th, .prose td { padding: 8px 12px; border: 1px solid var(--line); white-space: nowrap; }
+.prose th, .prose td { padding: 9px 12px; border: 1px solid var(--line); vertical-align: top; min-width: 90px; }
 .prose tbody tr:nth-child(even) { background: #f6fbfa; }
+
+/* Important links box (post me <div class="links-box"> ke andar list likhein) */
+.prose .links-box { margin: 0 0 18px; padding: 14px 16px; background: var(--teal-soft); border: 1px solid var(--teal); border-radius: var(--radius); }
+.prose .links-box h2, .prose .links-box h3 { margin: 0 0 10px; padding: 0; border: 0; background: none; }
+.prose .links-box ul { list-style: none; padding: 0; margin: 0; }
+.prose .links-box li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 9px 0; border-bottom: 1px dashed #b9dcd7; font-weight: 600; }
+.prose .links-box li:last-child { border-bottom: 0; }
+.prose .links-box li a { flex: none; padding: 5px 14px; border-radius: 999px; background: var(--teal); color: #fff; text-decoration: none; font-size: .9rem; white-space: nowrap; }
+.prose .links-box li a:hover { background: var(--amber); color: var(--teal-deep); }
+@media (max-width: 520px) { .prose .links-box li { flex-wrap: wrap; } }
+
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; }
+.rel-date { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: .8rem; }
 
 /* Pagination */
 .pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 16px; }

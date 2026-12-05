@@ -19,7 +19,9 @@ const {
   schema = [],
   pageType = 'WebPage',
   ogType = 'website',
-  image
+  image,
+  prev,
+  next
 } = Astro.props;
 
 const origin = Astro.site.origin;
@@ -67,6 +69,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="theme-color" content="#0b4f4a" />
     <link rel="canonical" href={canonical} />
+    {prev && <link rel="prev" href={new URL(prev, Astro.site).href} />}
+    {next && <link rel="next" href={new URL(next, Astro.site).href} />}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -93,6 +97,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <Header />
     <slot />
     <Footer />
+
+    <button type="button" id="to-top" class="to-top" aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg>
+    </button>
 
     <dialog class="search" id="search">
       <div class="search-head">
@@ -148,6 +156,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       // ?s=term se search khulta hai (schema SearchAction ke liye)
       const s = new URLSearchParams(location.search).get('s');
       if (s) openSearch(s);
+
+      const top = document.getElementById('to-top');
+      const toggleTop = () => top?.classList.toggle('show', window.scrollY > 400);
+      window.addEventListener('scroll', toggleTop, { passive: true });
+      toggleTop();
+      top?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));

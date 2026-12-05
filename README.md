@@ -32,6 +32,10 @@ src/blogpost/
 - `draft: true` likhne par post chhupi rehti hai
 - Phir `npm run build` (ya Git push) karein
 
+## Pagination
+- Homepage par ek page me 12 posts: `src/lib/posts.js` me `POSTS_PER_PAGE` badlein
+- Page 2, 3... apne aap `/page/2/`, `/page/3/` par ban jaate hain
+
 ## Team photo
 - `public/team/niraj-sidar.jpg`, `public/team/anita-sidar.jpg` (square ~500x500)
 - Bio/education/expertise -> `src/data/team.json`

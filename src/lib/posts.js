@@ -21,6 +21,9 @@ function findCover(slug, image) {
   return null;
 }
 
+// Homepage par ek page me kitni posts dikhein
+export const POSTS_PER_PAGE = 12;
+
 export async function getPosts() {
   const entries = await getCollection('blog', ({ data }) => !data.draft);
   return entries

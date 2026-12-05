@@ -24,10 +24,10 @@ const founder = team.find((m) => m.role.includes('Founder')) || team[0];
     <div class="updates-scroll" style={`--dur:${updates.length * 4}s`}>
       <div class="updates-move">
         <ul class="updates compact">
-          {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+          {updates.map((p) => <li><a href={`/${p.slug}/`}><span class="ut">{p.title}</span></a></li>)}
         </ul>
         <ul class="updates compact dup" aria-hidden="true">
-          {updates.map((p) => <li><a href={`/${p.slug}/`} tabindex="-1">{p.title}</a></li>)}
+          {updates.map((p) => <li><a href={`/${p.slug}/`} tabindex="-1"><span class="ut">{p.title}</span></a></li>)}
         </ul>
       </div>
     </div>

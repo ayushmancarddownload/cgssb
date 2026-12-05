@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Ticker from './Ticker.astro';
+import PostTable from './PostTable.astro';
+import Sidebar from './Sidebar.astro';
+import Pagination from './Pagination.astro';
+import site from '../data/site.json';
+import { getPosts, POSTS_PER_PAGE } from '../lib/posts.js';
+
+const { page = 1 } = Astro.props;
+const posts = await getPosts();
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const flash = sorted.slice(0, 5);
+const totalPages = Math.max(1, Math.ceil(sorted.length / POSTS_PER_PAGE));
+const pagePosts = sorted.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+const prev = page > 1 ? (page - 1 === 1 ? '/' : `/page/${page - 1}/`) : undefined;
+const next = page < totalPages ? `/page/${page + 1}/` : undefined;
+---
+<Base title={page > 1 ? `Page ${page}` : undefined} prev={prev} next={next}>
+  <Ticker items={flash} />
+  {page === 1 && (
+    <section class="hero">
+      <div class="wrap">
+        <h1>{site.heroTitle}</h1>
+        <div class="quick">
+          {site.quickLinks.map((q) => (
+            <a href={q.href} target={q.external ? '_blank' : undefined} rel={q.external ? 'noopener noreferrer' : undefined}>{q.label}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <main id="content">
+    <div class="wrap layout">
+      <section>
+        <h2 class="section-title">Latest Posts{page > 1 && ` - Page ${page}`}</h2>
+        <div class="panel"><PostTable posts={pagePosts} /></div>
+        <Pagination current={page} total={totalPages} />
+      </section>
+      <Sidebar />
+    </div>
+  </main>
+</Base>

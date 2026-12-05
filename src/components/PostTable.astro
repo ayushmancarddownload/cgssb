@@ -1,0 +1,20 @@
+---
+import { fmtDate } from '../lib/format.js';
+const { posts = [] } = Astro.props;
+---
+{posts.length === 0 ? (
+  <p class="empty">इस सेक्शन में अभी कोई पोस्ट नहीं है।</p>
+) : (
+  <table class="post-table">
+    <thead><tr><th>Date</th><th>Post Name</th><th>Link</th></tr></thead>
+    <tbody>
+      {posts.map((p) => (
+        <tr>
+          <td class="d">{fmtDate(p.date)}</td>
+          <td class="t"><a href={`/${p.slug}/`}>{p.title}</a></td>
+          <td class="l"><a class="btn" href={`/${p.slug}/`}>View</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+const { title, description = site.description, schema = null } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: Astro.site.href,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${Astro.site.href}?s={search_term_string}`,
+    'query-input': 'required name=search_term_string'
+  }
+};
+---
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="theme-color" content="#0d47a1" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <slot />
+    <Footer />
+
+    <dialog class="search" id="search">
+      <div class="search-head">
+        <input id="q" type="search" placeholder="Search posts..." aria-label="Search for" autocomplete="off" />
+        <button class="btn" type="button" id="search-close">Close</button>
+      </div>
+      <ul id="results"></ul>
+    </dialog>
+
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const nav = document.getElementById('nav');
+      btn?.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+
+      const dlg = document.getElementById('search');
+      const input = document.getElementById('q');
+      const list = document.getElementById('results');
+      let data = null;
+      async function load() {
+        if (data) return data;
+        try { data = await (await fetch('/search.json')).json(); } catch { data = []; }
+        return data;
+      }
+      async function run() {
+        const term = input.value.trim().toLowerCase();
+        list.innerHTML = '';
+        if (term.length < 2) return;
+        const hits = (await load()).filter((p) => p.title.toLowerCase().includes(term)).slice(0, 12);
+        if (!hits.length) { list.innerHTML = '<li class="search-note">कोई पोस्ट नहीं मिली।</li>'; return; }
+        for (const p of hits) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '/' + p.slug + '/';
+          a.textContent = p.title;
+          li.appendChild(a);
+          list.appendChild(li);
+        }
+      }
+      document.getElementById('search-open')?.addEventListener('click', () => { dlg.showModal(); input.focus(); });
+      document.getElementById('search-close')?.addEventListener('click', () => dlg.close());
+      dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      input?.addEventListener('input', run);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

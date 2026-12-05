@@ -1,0 +1,15 @@
+---
+const { items = [] } = Astro.props;
+---
+<div class="ticker">
+  <div class="wrap">
+    <span class="ticker-label">FLASH</span>
+    <div class="ticker-track">
+      <div class="ticker-move">
+        {[0, 1].map((n) => items.map((p) => (
+          <a href={`/${p.slug}/`} aria-hidden={n === 1 ? 'true' : undefined} tabindex={n === 1 ? -1 : undefined}>⚡ {p.title}</a>
+        )))}
+      </div>
+    </div>
+  </div>
+</div>

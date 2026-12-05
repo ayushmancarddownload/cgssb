@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PostTable from '../components/PostTable.astro';
+import site from '../data/site.json';
+import posts from '../data/posts.json';
+import pages from '../data/pages.json';
+import { fmtDate } from '../lib/format.js';
+
+export function getStaticPaths() {
+  return [
+    ...site.categories.map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
+    ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', item: p } })),
+    ...pages.map((p) => ({ params: { slug: p.slug }, props: { kind: 'page', item: p } }))
+  ];
+}
+
+const { kind, item } = Astro.props;
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const cat = kind === 'post' ? site.categories.find((c) => c.slug === item.category) : null;
+const related = kind === 'post' ? sorted.filter((p) => p.category === item.category && p.slug !== item.slug).slice(0, 5) : [];
+const catPosts = kind === 'category' ? sorted.filter((p) => p.category === item.slug) : [];
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const schema = kind === 'post' ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  datePublished: item.date,
+  dateModified: item.date,
+  mainEntityOfPage: pageUrl,
+  publisher: { '@type': 'Organization', name: site.name }
+} : null;
+
+const title = kind === 'category' ? item.title : item.title;
+const description = kind === 'post' ? item.summary : undefined;
+---
+<Base title={title} description={description} schema={schema}>
+  <main id="content">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        {cat && <> / <a href={`/${cat.slug}/`}>{cat.label}</a></>}
+        {kind === 'category' && <> / {item.label}</>}
+      </nav>
+
+      {kind === 'category' && (
+        <>
+          <h1 class="section-title">{item.title}</h1>
+          <div class="panel"><PostTable posts={catPosts} /></div>
+        </>
+      )}
+
+      {kind === 'post' && (
+        <>
+          <article class="panel article">
+            <h1>{item.title}</h1>
+            <div class="meta">
+              <span>{fmtDate(item.date)}</span>
+              <a class="chip" href={`/${cat.slug}/`}>{cat.label}</a>
+            </div>
+            <p>{item.summary}</p>
+            <p>
+              <a class="btn" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + pageUrl)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
+            </p>
+          </article>
+          {related.length > 0 && (
+            <section style="margin-top:24px">
+              <h2 class="section-title">Related Posts</h2>
+              <ul class="updates panel">
+                {related.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+
+      {kind === 'page' && (
+        <article class="panel article">
+          <h1>{item.title}</h1>
+          {item.body.map((t) => <p>{t}</p>)}
+          {item.slug === 'contact-us' && (
+            <p>Email : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />WhatsApp : {site.contact.whatsapp}<br />Address : {site.contact.address}</p>
+          )}
+        </article>
+      )}
+    </div>
+  </main>
+</Base>

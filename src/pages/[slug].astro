@@ -61,8 +61,11 @@ if (kind === 'post') {
 }
 
 const pageType = kind === 'category' ? 'CollectionPage' : kind === 'page' ? item.type : 'WebPage';
-const description = kind === 'post' ? item.summary : undefined;
 const c = site.contact;
+const fill = (s = '') => s
+  .replaceAll('{{name}}', site.name).replaceAll('{{domain}}', site.domain)
+  .replaceAll('{{email}}', c.email).replaceAll('{{phone}}', c.phone).replaceAll('{{address}}', c.address);
+const description = kind === 'post' ? item.summary : kind === 'page' ? fill(item.description) : undefined;
 ---
 <Base title={item.title} description={description} schema={schema} pageType={pageType} image={ogImageUrl} ogType={kind === 'post' ? 'article' : 'website'}>
   <main id="content">
@@ -135,17 +138,26 @@ const c = site.contact;
       )}
 
       {kind === 'page' && (
-        <article class="panel article">
+        <article class="panel article policy">
           <h1>{item.title}</h1>
-          {item.body.map((t) => <p>{t}</p>)}
-          {item.slug === 'about-us' && <p><a class="btn" href="/editorial-team/">Editorial Team देखें</a></p>}
-          {item.slug === 'contact-us' && (
-            <ul class="contact-list">
-              <li>Email : <a href={`mailto:${c.email}`}>{c.email}</a></li>
-              <li>Contact No : <a href={`tel:${c.phoneTel}`}>{c.phone}</a></li>
-              <li>Address : {c.address}</li>
+          <p class="updated">अंतिम अपडेट: {item.updated}</p>
+          {item.intro && <p class="lead" set:html={fill(item.intro)} />}
+          {item.contact && (
+            <ul class="contact-cards">
+              <li><span>Email</span><a href={`mailto:${c.email}`}>{c.email}</a></li>
+              <li><span>फ़ोन</span><a href={`tel:${c.phoneTel}`}>{c.phone}</a></li>
+              <li><span>WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">मैसेज भेजें</a></li>
+              <li><span>पता</span>{c.address}</li>
             </ul>
           )}
+          {item.sections.map((s) => (
+            <section>
+              <h2>{s.heading}</h2>
+              {(s.paragraphs || []).map((x) => <p set:html={fill(x)} />)}
+              {s.list && <ul>{s.list.map((x) => <li set:html={fill(x)} />)}</ul>}
+            </section>
+          ))}
+          {item.slug === 'about-us' && <p><a class="btn" href="/editorial-team/">Editorial Team देखें</a></p>}
         </article>
       )}
     </div>

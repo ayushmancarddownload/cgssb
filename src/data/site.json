@@ -33,6 +33,7 @@
     { "label": "Syllabus", "href": "/syllabus/" },
     { "label": "पुराने प्रश्न पत्र", "href": "/previous-year-question-papers/" }
   ],
+  "adsense": { "client": "" },
   "whatsappUrl": "https://wa.me/916264714354",
   "about": "exmppr छत्तीसगढ़ की सरकारी भर्ती और परीक्षा से जुड़ी जानकारी आधिकारिक स्रोतों से लेकर सरल भाषा में पेश करता है। आवेदन करने से पहले हमेशा आधिकारिक अधिसूचना ज़रूर जाँचें।",
   "contact": {
@@ -47,9 +48,11 @@
   "footerLinks": [
     { "label": "About Us", "href": "/about-us/" },
     { "label": "Editorial Team", "href": "/editorial-team/" },
+    { "label": "Editorial Policy", "href": "/editorial-policy/" },
     { "label": "Contact us", "href": "/contact-us/" },
     { "label": "Disclaimer", "href": "/disclaimer/" },
     { "label": "Privacy Policy", "href": "/privacy-policy/" },
-    { "label": "Terms and conditions", "href": "/terms-and-conditions/" }
+    { "label": "Terms and conditions", "href": "/terms-and-conditions/" },
+    { "label": "DMCA Policy", "href": "/dmca-policy/" }
   ]
 }

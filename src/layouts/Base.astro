@@ -21,7 +21,8 @@ const {
   ogType = 'website',
   image,
   prev,
-  next
+  next,
+  robots = 'index, follow, max-snippet:-1, max-image-preview:large'
 } = Astro.props;
 
 const origin = Astro.site.origin;
@@ -66,11 +67,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0b4f4a" />
     <link rel="canonical" href={canonical} />
     {prev && <link rel="prev" href={new URL(prev, Astro.site).href} />}
     {next && <link rel="next" href={new URL(next, Astro.site).href} />}
+    {site.adsense?.client && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.client}`} crossorigin="anonymous"></script>}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

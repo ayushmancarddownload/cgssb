@@ -239,6 +239,17 @@ a.pg:hover { background: var(--teal-soft); text-decoration: none; }
 .to-top svg { width: 24px; height: 24px; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
+/* Policy pages */
+.policy .updated { color: var(--muted); font-size: .88rem; margin: -4px 0 12px; }
+.policy .lead { font-size: 1.04rem; color: var(--teal-deep); font-weight: 500; }
+.policy h2 { font-size: 1.2rem; margin: 24px 0 8px; padding-left: 12px; border-left: 5px solid var(--amber); color: var(--teal-deep); }
+.policy section p, .policy section ul { margin: 0 0 12px; }
+.policy section ul { padding-left: 22px; }
+.policy section li { margin: 6px 0; }
+.contact-cards { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.contact-cards li { background: var(--teal-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-weight: 600; word-break: break-word; }
+.contact-cards li span { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; margin-bottom: 2px; }
+
 /* Footer */
 .site-footer { background: var(--teal-deep); color: #c9e2de; padding: 36px 0 0; border-top: 4px solid var(--amber); }
 .site-footer a { color: #c9e2de; }

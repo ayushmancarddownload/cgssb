@@ -42,3 +42,7 @@ src/blogpost/
 ## Team photo
 - `public/team/niraj-sidar.jpg`, `public/team/anita-sidar.jpg` (square ~500x500)
 - Bio/education/expertise -> `src/data/team.json`
+
+## AdSense
+- Pages: About, Contact, Privacy, Disclaimer, Terms, Editorial Policy, DMCA -> `src/data/pages.json` (footer links `site.json` ke `footerLinks` me)
+- AdSense approve hone par `src/data/site.json` me `"adsense": { "client": "ca-pub-XXXXXXXXXXXXXXXX" }` daalein (script apne aap judegi) aur `public/ads.txt` me apni line daalein

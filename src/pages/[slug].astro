@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostTable from '../components/PostTable.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Avatar from '../components/Avatar.astro';
+import AutoCover from '../components/AutoCover.astro';
 import site from '../data/site.json';
 import { getPosts } from '../lib/posts.js';
 import { render } from 'astro:content';
@@ -98,13 +99,13 @@ const description = kind === 'post' ? item.summary : kind === 'page' ? fill(item
                 <span>On {fmtDate(item.date)}</span>
                 {item.updated !== item.date && <><span aria-hidden="true">|</span><span>Updated {fmtDate(item.updated)}</span></>}
               </div>
-              {(item.cover || item.coverUrl) && (
-                <figure class="post-cover">
-                  {item.cover
-                    ? <Image src={item.cover} alt={item.imageAlt || item.title} width={900} loading="eager" fetchpriority="high" />
-                    : <img src={item.coverUrl} alt={item.imageAlt || item.title} width="900" height="506" loading="eager" fetchpriority="high" decoding="async" />}
-                </figure>
-              )}
+              <figure class="post-cover">
+                {item.cover
+                  ? <Image src={item.cover} alt={item.imageAlt || item.title} width={900} loading="eager" fetchpriority="high" />
+                  : item.coverUrl
+                    ? <img src={item.coverUrl} alt={item.imageAlt || item.title} width="900" height="506" loading="eager" fetchpriority="high" decoding="async" />
+                    : <AutoCover title={item.title} category={cat.label} date={fmtDate(item.date)} domain={site.domain} />}
+              </figure>
               <a class="wa-bar" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M14 33l1.6-5.2A10.5 10.5 0 1 1 19.4 31.6z" fill="#1fa855"/></svg>
                 <span>Join WhatsApp</span><span class="wa-join">Join</span>

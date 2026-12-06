@@ -1,0 +1,21 @@
+---
+// Image na ho to title, category aur date se khud banne wala cover (6 rang x 3 design = 18 variety)
+const { title = '', category = '', date = '', domain = '' } = Astro.props;
+
+let h = 0;
+for (const ch of title) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+const pal = h % 6;
+const pat = Math.floor(h / 7) % 3;
+
+const i = title.indexOf(':');
+const head = i > 8 ? title.slice(0, i).trim() : title;
+const sub = i > 8 ? title.slice(i + 1).trim() : '';
+---
+<div class={`auto-cover pal${pal} pat${pat}`} aria-hidden="true">
+  <div class="ac-top"><span class="ac-chip">{category}</span><span class="ac-date">{date}</span></div>
+  <div class="ac-mid">
+    <div class="ac-head">{head}</div>
+    {sub && <div class="ac-sub">{sub}</div>}
+  </div>
+  <div class="ac-foot"><span>{domain}</span><span class="ac-dot"></span></div>
+</div>

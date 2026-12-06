@@ -46,3 +46,7 @@ src/blogpost/
 ## AdSense
 - Pages: About, Contact, Privacy, Disclaimer, Terms, Editorial Policy, DMCA -> `src/data/pages.json` (footer links `site.json` ke `footerLinks` me)
 - AdSense approve hone par `src/data/site.json` me `"adsense": { "client": "ca-pub-XXXXXXXXXXXXXXXX" }` daalein (script apne aap judegi) aur `public/ads.txt` me apni line daalein
+
+## Auto cover image
+- Post me `image` na ho aur `postimg/` me bhi na mile, to post ke upar title, category aur date se rangeen cover apne aap banta hai (6 rang x 3 design, title ke hisaab se alag)
+- Ye cover sirf post page par dikhta hai. WhatsApp/Google share preview me site ki default `og-image.png` aati hai; alag share image chahiye to `image:` dein

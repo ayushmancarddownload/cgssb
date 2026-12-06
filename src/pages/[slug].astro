@@ -104,7 +104,7 @@ const description = kind === 'post' ? item.summary : kind === 'page' ? fill(item
                   ? <Image src={item.cover} alt={item.imageAlt || item.title} width={900} loading="eager" fetchpriority="high" />
                   : item.coverUrl
                     ? <img src={item.coverUrl} alt={item.imageAlt || item.title} width="900" height="506" loading="eager" fetchpriority="high" decoding="async" />
-                    : <AutoCover title={item.title} category={cat.label} date={fmtDate(item.date)} domain={site.domain} />}
+                    : <AutoCover title={item.title} slug={item.slug} category={cat.label} catSlug={cat.slug} date={fmtDate(item.date)} domain={site.domain} />}
               </figure>
               <a class="wa-bar" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M14 33l1.6-5.2A10.5 10.5 0 1 1 19.4 31.6z" fill="#1fa855"/></svg>

@@ -266,12 +266,32 @@ a.pg:hover { background: var(--teal-soft); text-decoration: none; }
 .auto-cover.pal3 { --c1: #14532d; --c2: #2f9e44; --ac: #fcc419; }
 .auto-cover.pal4 { --c1: #4a1d6b; --c2: #9c36b5; --ac: #ffd8a8; }
 .auto-cover.pal5 { --c1: #1f2937; --c2: #0e7490; --ac: #fbbf24; }
+.auto-cover.pal6 { --c1: #5b2a06; --c2: #b45309; --ac: #fde68a; }
+.auto-cover.pal7 { --c1: #0c2d57; --c2: #0f766e; --ac: #a7f3d0; }
 .auto-cover.pat0::before { right: -10cqw; top: -14cqw; width: 52cqw; height: 52cqw; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); }
 .auto-cover.pat0::after { left: -8cqw; bottom: -18cqw; width: 40cqw; height: 40cqw; border-radius: 50%; border: 4cqw solid rgba(255,255,255,.1); }
 .auto-cover.pat1::before { inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 2cqw, transparent 2cqw 6cqw); }
 .auto-cover.pat1::after { right: 0; bottom: 0; width: 38cqw; height: 38cqw; background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.14) 50%); }
 .auto-cover.pat2::before { inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.4px); background-size: 3.2cqw 3.2cqw; }
 .auto-cover.pat2::after { left: 0; top: 0; bottom: 0; width: 1.6cqw; background: var(--ac); }
+.auto-cover.pat3::before { inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 4.4cqw); }
+.auto-cover.pat3::after { right: 6cqw; top: 0; bottom: 0; width: .5cqw; background: rgba(255,255,255,.25); }
+.auto-cover.pat4::before { right: -14cqw; bottom: -22cqw; width: 70cqw; height: 70cqw; border-radius: 50%; background: radial-gradient(circle, transparent 38%, rgba(255,255,255,.12) 39% 46%, transparent 47% 58%, rgba(255,255,255,.1) 59% 66%, transparent 67%); }
+.auto-cover.pat4::after { left: 5.5cqw; top: 0; width: 8cqw; height: 3cqw; background: var(--ac); }
+.ac-icon { position: absolute; z-index: -1; right: 5cqw; bottom: 8cqw; font-size: 22cqw; line-height: 1; opacity: .16; filter: grayscale(.3); pointer-events: none; }
+/* layout 1: beech me */
+.auto-cover.lay1 { text-align: center; }
+.auto-cover.lay1 .ac-top { justify-content: center; flex-direction: column; gap: 4px; }
+.auto-cover.lay1 .ac-mid { align-self: center; max-width: 90%; }
+.auto-cover.lay1 .ac-sub { border-left: 0; padding-left: 0; border-top: .7cqw solid var(--ac); padding-top: 2cqw; margin-top: 2.4cqw; }
+.auto-cover.lay1 .ac-foot { justify-content: center; gap: 10px; }
+.auto-cover.lay1 .ac-icon { right: auto; left: 50%; bottom: 50%; transform: translate(-50%, 50%); font-size: 40cqw; opacity: .1; }
+/* layout 2: title neeche, chip upar daayein */
+.auto-cover.lay2 .ac-top { flex-direction: row-reverse; }
+.auto-cover.lay2 .ac-mid { margin-top: auto; }
+.auto-cover.lay2 .ac-head { font-size: 1.7rem; font-size: clamp(1.2rem, 7cqw, 2.9rem); -webkit-line-clamp: 4; line-clamp: 4; }
+.auto-cover.lay2 .ac-sub { border-left: 0; padding-left: 0; opacity: .85; }
+.auto-cover.lay2 .ac-icon { right: auto; left: 5cqw; bottom: auto; top: 6cqw; font-size: 16cqw; }
 .ac-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ac-chip { background: var(--ac); color: #1b1b1b; font-weight: 700; font-size: 1rem; font-size: clamp(.7rem, 2.6cqw, 1.05rem); padding: .25em .9em; border-radius: 999px; }
 .ac-date { font-size: .8rem; font-size: clamp(.65rem, 2.3cqw, .95rem); opacity: .9; }

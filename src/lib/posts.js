@@ -61,6 +61,11 @@ function prettySlug(slug) {
   return slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function firstHeading(body = '') {
+  const m = body.match(/^#{1,3}\s+(.+)$/m);
+  return m ? m[1].trim() : '';
+}
+
 function summaryFrom(body = '') {
   const text = body
     .replace(/<[^>]*>/g, ' ')
@@ -85,7 +90,7 @@ export async function getPosts() {
       return {
         slug,
         draft,
-        title: String(d.title || '').trim() || prettySlug(slug),
+        title: String(d.title || '').trim() || firstHeading(e.body) || prettySlug(slug),
         summary: String(d.summary || d.description || '').trim() || summaryFrom(e.body) || site.description,
         category: pickCategory(d.category),
         author: pickAuthor(d.author),
@@ -95,9 +100,10 @@ export async function getPosts() {
         imageAlt: d.imageAlt ? String(d.imageAlt) : undefined,
         cover: findCover(slug, image),
         coverUrl: isUrl(image) ? image : null,
+        added: Number(d._added) || 0,
         entry: e
       };
     })
     .filter((p) => !p.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date) || b.added - a.added);
 }

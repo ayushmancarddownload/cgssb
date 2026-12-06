@@ -1,10 +1,9 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { postsLoader } from './lib/postsLoader';
 
-// Koi schema / rok-tok nahi: frontmatter me kuch bhi ho ya na ho, build error nahi aayega.
-// Sab values src/lib/posts.js me saaf karke use hoti hain.
+// Koi schema / rok-tok nahi. Posts src/blogpost/post/ se lenient tareeke se padhi jaati hain.
 const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/blogpost/post' })
+  loader: postsLoader({ dir: 'src/blogpost/post' })
 });
 
 export const collections = { blog };

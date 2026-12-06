@@ -1,17 +1,35 @@
 ---
-// Image na ho to title, category aur date se khud banne wala cover (6 rang x 3 design = 18 variety)
-const { title = '', category = '', date = '', domain = '' } = Astro.props;
+// Image na ho to title, category aur date se khud banne wala cover.
+// 8 rang x 5 pattern x 3 layout = 120 alag design; har post ka design uske naam se tay hota hai.
+const { title = '', slug = '', category = '', catSlug = '', date = '', domain = '' } = Astro.props;
 
-let h = 0;
-for (const ch of title) h = (h * 31 + ch.codePointAt(0)) >>> 0;
-const pal = h % 6;
-const pat = Math.floor(h / 7) % 3;
+// FNV-1a hash: chhote farak par bhi alag number deta hai
+let h = 2166136261;
+for (const ch of `${slug}|${title}`) {
+  h ^= ch.codePointAt(0);
+  h = Math.imul(h, 16777619) >>> 0;
+}
+const pal = h % 8;
+const pat = (h >>> 4) % 5;
+const lay = (h >>> 9) % 3;
+
+const icons = {
+  'chhattisgarh-gk': '🗺️',
+  recruitment: '💼',
+  'previous-year-question-papers': '📝',
+  'current-affairs': '📰',
+  'admit-card': '🪪',
+  syllabus: '📚',
+  'mock-test': '✅'
+};
+const icon = icons[catSlug] || '📌';
 
 const i = title.indexOf(':');
 const head = i > 8 ? title.slice(0, i).trim() : title;
 const sub = i > 8 ? title.slice(i + 1).trim() : '';
 ---
-<div class={`auto-cover pal${pal} pat${pat}`} aria-hidden="true">
+<div class={`auto-cover pal${pal} pat${pat} lay${lay}`} aria-hidden="true">
+  <span class="ac-icon">{icon}</span>
   <div class="ac-top"><span class="ac-chip">{category}</span><span class="ac-date">{date}</span></div>
   <div class="ac-mid">
     <div class="ac-head">{head}</div>

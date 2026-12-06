@@ -55,3 +55,9 @@ src/blogpost/
 - Koi bhi field na likho to chalega: title file ke naam se, date aaj ki, summary post ke shuru se, category `recruitment`, author Anita Sidar apne aap ban jaate hain
 - Galat category/author likhne par bhi build error nahi aata
 - Sirf ek cheez dhyan rakhein: title/summary me `:` ho to unhe double quotes me likhein (`title: "CGSSB: 1703 पद"`), warna YAML ki wajah se error aa sakta hai
+
+## Post homepage par na dikhe to
+- Homepage **date ke hisaab se** newest pehle dikhata hai. Post ki `date:` purani hogi to wo page 2 (`/page/2/`) par chali jaati hai. Naya post upar chahiye to `date:` aaj ki likhein (ya `date:` hata dein, tab file banane ka din liya jaata hai)
+- File `src/blogpost/post/` ke andar hi honi chahiye, extension `.md`, aur naam `_` ya `.` se shuru na ho
+- Frontmatter me galti ho tab bhi post skip nahi hoti (lenient parser)
+- Dev server me nayi file apne aap pakad leta hai; static hosting par naya build zaroori hai

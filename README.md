@@ -50,3 +50,8 @@ src/blogpost/
 ## Auto cover image
 - Post me `image` na ho aur `postimg/` me bhi na mile, to post ke upar title, category aur date se rangeen cover apne aap banta hai (6 rang x 3 design, title ke hisaab se alag)
 - Ye cover sirf post page par dikhta hai. WhatsApp/Google share preview me site ki default `og-image.png` aati hai; alag share image chahiye to `image:` dein
+
+## Frontmatter me koi rok-tok nahi
+- Koi bhi field na likho to chalega: title file ke naam se, date aaj ki, summary post ke shuru se, category `recruitment`, author Anita Sidar apne aap ban jaate hain
+- Galat category/author likhne par bhi build error nahi aata
+- Sirf ek cheez dhyan rakhein: title/summary me `:` ho to unhe double quotes me likhein (`title: "CGSSB: 1703 पद"`), warna YAML ki wajah se error aa sakta hai

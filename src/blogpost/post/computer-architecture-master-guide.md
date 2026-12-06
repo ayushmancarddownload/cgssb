@@ -1,7 +1,7 @@
 ---
 title: "Lesson 2: Computer Architecture and Hardware Components: CPU, Motherboard, Input-Output Devices और BIOS की संपूर्ण मास्टर गाइड"
 summary: "कंप्यूटर आर्किटेक्चर (Computer Architecture), CPU के कार्य (ALU, CU, Registers), इनपुट-आउटपुट डिवाइसेज, मदरबोर्ड और बूटिंग प्रोसेस (BIOS/POST) का संपूर्ण विश्लेषणात्मक अध्ययन प्रतियोगी परीक्षाओं के लिए।"
-date: 2026-12-06
+date: 2026-12-07
 category: "computer-awareness"
 author: anita-sidar
 tags: ["computer architecture", "cpu components", "input output devices", "motherboard", "bios", "cpct computer", "vyapam computer"]

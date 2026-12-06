@@ -93,3 +93,19 @@ XYZ Bharti 2026: छत्तीसगढ़ ____ द्वारा ____ पद
 </div>
 
 भर्ती से जुड़ा कोई सवाल हो तो हमसे संपर्क करें। पूरी जानकारी के लिए आधिकारिक अधिसूचना ज़रूर देखें।
+
+# ------------------------------------------------------------
+#  Extra boxes (kisi bhi post me use karein, andar-bahar khali line zaroori)
+# ------------------------------------------------------------
+# <div class="box box-info">      (hara-neela: jaankari)
+# <div class="box box-warn">      (peela: dhyan dein)
+# <div class="box box-success">   (hara: steps / safal)
+# <div class="box box-danger">    (laal: savdhani)
+#
+# FAQ:
+# <details class="faq">
+# <summary>Sawal?</summary>
+#
+# Jawab yahan.
+#
+# </details>

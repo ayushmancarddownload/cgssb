@@ -2,7 +2,7 @@
 title: "जब काम न हो और नौकरी छूट जाए: समाज के डर से बाहर निकलने, सच बोलने और नई शुरुआत करने की संपूर्ण गाइड"
 summary: "जब जीवन में काम या नौकरी न हो, तो केवल पैसे की कमी नहीं होती, बल्कि आत्मसम्मान भी टूटता है। जानिए दिखावे और झूठ के बोझ को छोड़कर सच बोलने की ताकत, मानसिक शांति और नए करियर की शुरुआत कैसे करें।"
 date: 2026-12-06
-category: exam-tips
+category: self-help
 author: niraj-sidar
 tags: ["unemployment motivation", "career guide", "mental health", "self improvement", "overcoming failure"]
 image: "overcoming-unemployment-and-career-crisis.png"

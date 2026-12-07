@@ -1,8 +1,8 @@
 ---
-title: "Lesson 1: Computer Fundamentals and History in Hindi: कंप्यूटर का इतिहास, पीढ़ियां, प्रकार और संपूर्ण बेसिक नोट्स"
+title: "Lession 1: Computer Fundamentals and History in Hindi: कंप्यूटर का इतिहास, पीढ़ियां, प्रकार और संपूर्ण बेसिक नोट्स"
 summary: "कंप्यूटर क्या है, इसका इतिहास, विकास यात्रा (Abacus से AI तक), 5 पीढ़ियां (Generations of Computer), कार्यप्रणाली, वर्गीकरण और प्रतियोगी परीक्षाओं के लिए महत्वपूर्ण तथ्य।"
 date: 2026-12-07
-category: computer-awareness
+category: education
 author: anita-sidar
 tags: ["computer fundamentals", "computer history", "generations of computer", "cpct computer notes", "competitive exam computer", "sarkari exam computer gk"]
 image: "computer-fundamentals-and-history-guide.png"

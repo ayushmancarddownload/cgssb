@@ -2,7 +2,7 @@
 title: "Lesson 3: Computer Input and Output Devices Complete Guide: Keyboard, Mouse, Monitor और Printer का संपूर्ण वर्गीकरण एवं कार्यप्रणाली"
 summary: "कंप्यूटर इनपुट और आउटपुट डिवाइसेस (I/O Devices) की विस्तृत गाइड: QWERTY कीबोर्ड लेआउट, फंक्शन कीज, माउस के प्रकार, मॉनिटर डिस्प्ले टेक्नोलॉजी (LCD vs LED) और प्रिंटर्स (Impact vs Non-Impact) का संपूर्ण तकनीकी विश्लेषण।"
 date: 2026-12-07
-category: computer-awareness
+category: "computer-awareness"
 author: anita-sidar
 tags: ["computer input devices", "output devices", "keyboard shortcuts", "printers classification", "computer hardware", "cpct preparation"]
 image: "computer-input-output-devices-guide.png"

@@ -2,7 +2,7 @@
 title: "CGSSB Group 2 Sub Group 2 Admit Card 2026: कब आएगा, कैसे डाउनलोड करें और परीक्षा के दिन क्या ले जाएँ"
 summary: "CGSSB ग्रुप-2 सब ग्रुप-2 परीक्षा 10 जनवरी 2027 को है। प्रवेश पत्र की संभावित तिथि, डाउनलोड करने का तरीका और परीक्षा के दिन की ज़रूरी बातें जानें।"
 date: 2026-12-06
-category: admit-card
+category: exam-updates
 author: niraj-sidar
 tags: ["cgssb", "admit card", "group 2 sub group 2", "cg vyapam", "exam guide"]
 image: "cgssb-group-2-admit-card-2026.png"

@@ -41,7 +41,19 @@ function pickCategory(v) {
   if (slugs.includes(n)) return n;
   const byLabel = site.categories.find((c) => norm(c.label) === n || norm(c.title) === n);
   if (byLabel) return byLabel.slug;
-  return slugs.includes('recruitment') ? 'recruitment' : slugs[0];
+  const alias = site.categoryAliases?.[n];
+  if (alias && slugs.includes(alias)) return alias;
+  return slugs.includes(site.fallbackCategory) ? site.fallbackCategory : slugs[0];
+}
+
+// Lesson number: frontmatter `lesson: 3` ya title ke shuru ka "Lesson 3:", "Lession 3", "पाठ 3", "Class 3" se
+const LESSON_RE = /^\s*(?:less?i?on|lecture|class|chapter|unit|पाठ|लेसन|क्लास|कक्षा|अध्याय)\s*[-:#.]?\s*(\d{1,3})\s*[-:.–—|)]*\s*/i;
+
+function lessonInfo(d, title) {
+  const fm = parseInt(d.lesson ?? d.class ?? d.part, 10);
+  const m = title.match(LESSON_RE);
+  const num = Number.isFinite(fm) ? fm : m ? parseInt(m[1], 10) : null;
+  return { lesson: num, lessonTitle: m ? title.slice(m[0].length).trim() || title : title };
 }
 
 function pickAuthor(v) {
@@ -87,10 +99,17 @@ export async function getPosts() {
       const updated = toDate(d.updated, date);
       const draft = d.draft === true || String(d.draft).toLowerCase() === 'true';
       const image = typeof d.image === 'string' ? d.image.trim() : '';
+      const title = String(d.title || '').trim() || firstHeading(e.body) || prettySlug(slug);
+      const li = lessonInfo(d, title);
+      const words = String(e.body || '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
       return {
         slug,
         draft,
-        title: String(d.title || '').trim() || firstHeading(e.body) || prettySlug(slug),
+        title,
+        lesson: li.lesson,
+        lessonTitle: li.lessonTitle,
+        topic: String(d.topic || d.chapter || '').trim(),
+        readMins: Math.max(1, Math.round(words / 180)),
         summary: String(d.summary || d.description || '').trim() || summaryFrom(e.body) || site.description,
         category: pickCategory(d.category),
         author: pickAuthor(d.author),
@@ -106,4 +125,47 @@ export async function getPosts() {
     })
     .filter((p) => !p.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || b.added - a.added);
+}
+
+// ---- Subject / lesson helpers ----
+
+// Ek subject ke lessons: lesson number ke kram me (bina number wale iske baad, date se)
+export function lessonsOf(posts, catSlug) {
+  return posts
+    .filter((p) => p.category === catSlug && p.lesson !== null)
+    .sort((a, b) => a.lesson - b.lesson || a.date.localeCompare(b.date));
+}
+
+// Lesson ke alawa baaki posts (MCQ, practice set, notes) - nayi pehle
+export function otherPostsOf(posts, catSlug) {
+  return posts
+    .filter((p) => p.category === catSlug && p.lesson === null)
+    .sort((a, b) => b.date.localeCompare(a.date) || b.added - a.added);
+}
+
+// Lessons ko `topic:` ke hisab se group karta hai (topic na ho to ek hi group)
+export function groupByTopic(lessons) {
+  const groups = [];
+  for (const l of lessons) {
+    const name = l.topic || '';
+    let g = groups.find((x) => x.name === name);
+    if (!g) groups.push((g = { name, lessons: [] }));
+    g.lessons.push(l);
+  }
+  return groups;
+}
+
+export function lessonNeighbours(posts, post) {
+  if (post.lesson === null) return { prev: null, next: null };
+  const list = lessonsOf(posts, post.category);
+  const i = list.findIndex((p) => p.slug === post.slug);
+  return { prev: list[i - 1] || null, next: list[i + 1] || null };
+}
+
+export function subjectStats(posts) {
+  return site.categories.map((c) => {
+    const lessons = lessonsOf(posts, c.slug);
+    const others = otherPostsOf(posts, c.slug);
+    return { ...c, lessons, others, total: lessons.length + others.length };
+  });
 }

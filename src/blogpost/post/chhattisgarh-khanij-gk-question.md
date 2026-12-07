@@ -2,7 +2,7 @@
 title: "छत्तीसगढ़ खनिज GK: पिछली परीक्षाओं में पूछे गए महत्वपूर्ण प्रश्न (CGPSC & Vyapam)"
 summary: "छत्तीसगढ़ के खनिजों पर पिछली परीक्षाओं के प्रश्न।"
 date: 2026-12-01
-category: chhattisgarh-gk
+category: gk
 author: anita-sidar
 ---
 

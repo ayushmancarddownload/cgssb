@@ -2,7 +2,7 @@
 title: "Rashtrapati GK Question Answer | भारत के राष्ट्रपति सामान्य ज्ञान प्रतियोगी परीक्षाओं में बार-बार पूछे जाने वाले महत्वपूर्ण प्रश्न"
 summary: "भारत के राष्ट्रपति से जुड़े महत्वपूर्ण प्रश्न-उत्तर।"
 date: 2026-12-03
-category: chhattisgarh-gk
+category: gk
 author: anita-sidar
 ---
 

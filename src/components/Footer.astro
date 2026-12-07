@@ -9,9 +9,9 @@ const c = site.contact;
       <p>{site.about}</p>
     </div>
     <div>
-      <h3>Categories</h3>
+      <h3>विषय</h3>
       <ul>
-        {site.categories.filter((x) => ['admit-card', 'current-affairs', 'chhattisgarh-gk'].includes(x.slug)).map((x) => (
+        {site.categories.filter((x) => x.group === 'subject').map((x) => (
           <li><a href={`/${x.slug}/`}>{x.label}</a></li>
         ))}
       </ul>

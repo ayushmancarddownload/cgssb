@@ -2,7 +2,7 @@
 title: "दिन भर स्क्रोलिंग, आलस और ज़ीरो मोटिवेशन? जानिए अपनी ज़िंदगी को 'अटैक मोड' में लाने का संपूर्ण ब्लूप्रिंट"
 summary: "अगर आप दिन भर बिस्तर पर पड़े रहकर रील्स स्क्रोल करते हैं, पढ़ाई या काम में मन नहीं लगता और ज़िंदगी दिशाहीन लग रही है, तो यह विस्तृत गाइड आपके लिए है। जानिए गोल अलाइनमेंट, सेल्फ-एफिकेसी, बायोलॉजिकल रीसेट और वर्क एथिक की पूरी साइकोलॉजी।"
 date: 2026-12-06
-category: self-improvement
+category: exam-tips
 author: niraj-sidar
 tags: ["self discipline", "stop doomscrolling", "focus and productivity", "work ethic", "mental toughness", "career guidance"]
 image: "stop-scrolling-build-discipline-guide.png"

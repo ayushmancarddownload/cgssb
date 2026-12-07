@@ -1,4 +1,5 @@
 ---
+import site from '../data/site.json';
 // Image na ho to title, category aur date se khud banne wala cover.
 // 8 rang x 5 pattern x 3 layout = 120 alag design; har post ka design uske naam se tay hota hai.
 const { title = '', slug = '', category = '', catSlug = '', date = '', domain = '' } = Astro.props;
@@ -13,15 +14,7 @@ const pal = h % 8;
 const pat = (h >>> 4) % 5;
 const lay = (h >>> 9) % 3;
 
-const icons = {
-  'chhattisgarh-gk': '🗺️',
-  recruitment: '💼',
-  'previous-year-question-papers': '📝',
-  'current-affairs': '📰',
-  'admit-card': '🪪',
-  syllabus: '📚',
-  'mock-test': '✅'
-};
+const icons = Object.fromEntries(site.categories.map((c) => [c.slug, c.icon]));
 const icon = icons[catSlug] || '📌';
 
 const i = title.indexOf(':');

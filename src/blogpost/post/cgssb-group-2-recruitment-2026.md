@@ -2,7 +2,7 @@
 title: "CGSSB Group 2 Sub Group 2 Recruitment 2026: 1703 पदों पर भर्ती, तिथि, चयन प्रक्रिया और परीक्षा की पूरी जानकारी"
 summary: "छत्तीसगढ़ कर्मचारी चयन मंडल (CGSSB) की ग्रुप-2 सब ग्रुप-2 भर्ती 2026: कुल पद, महत्वपूर्ण तिथियाँ, परीक्षा तिथि, चयन प्रक्रिया और आधिकारिक विज्ञापन कैसे देखें।"
 date: 2026-12-06
-category: recruitment
+category: exam-updates
 author: niraj-sidar
 tags: ["cgssb", "cg vyapam", "group 2 sub group 2", "cg vacancy", "sarkari naukri"]
 image: "cgssb-group-2-recruitment-2026.png"

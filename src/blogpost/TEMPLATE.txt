@@ -1,102 +1,68 @@
 # ============================================================
-#  NAYI POST KA TEMPLATE  (bharti / recruitment post ke liye)
+#  NAYE LESSON KA TEMPLATE  (subject ke class / lesson ke liye)
 # ============================================================
-# 1. "---" se shuru hone wale hisse se neeche tak sab copy karein
-# 2. src/blogpost/post/ me  <post-ka-url>.md  naam se save karein
-#    (file ka naam hi URL banta hai: cg-vyapam-bharti-2026.md -> /cg-vyapam-bharti-2026/)
-# 3. Image: postimg/ me usi naam se rakhein (cg-vyapam-bharti-2026.jpg) ya image: me link dein
-# 4. Value (XX, ____) apni jaankari se badlein. Sirf official notification wali jaankari likhein.
+# 1. "---" se shuru hone wale hisse se neeche tak copy karein
+# 2. src/blogpost/post/ me  <lesson-ka-url>.md  naam se save karein
+#    (file ka naam hi URL banta hai: cdp-lesson-1-vikas-ki-avdharna.md -> /cdp-lesson-1-vikas-ki-avdharna/)
+# 3. Image (optional): postimg/ me usi naam se rakhein
+#
+# Zaroori baat:
+#  - category: subject ka slug likhein (neeche list di hai)
+#  - title ke shuru me "Lesson 1:" likhein -> lesson number apne aap pakad liya jaata hai
+#    (ya alag se  lesson: 1  likh sakte hain)
+#  - Subject page par lessons number ke kram me dikhte hain, har lesson par Pichhla/Agla lesson button aata hai
+#  - topic: (optional) -> subject page par lessons topic ke naam ke neeche group ho jaate hain
+#
+# Subject slugs:  computer-awareness | hindi-grammar | cdp | gk | maths | reasoning | exam-updates | exam-tips
+# Naya subject chahiye to src/data/site.json ke "categories" me ek block jodein.
 
 ---
-title: "CG Vyapam XYZ Bharti 2026: __ पदों पर भर्ती जारी, यहाँ देखें पूरी जानकारी"
-summary: "XYZ भर्ती 2026 की अधिसूचना जारी, जानिए पद, योग्यता और ऑनलाइन आवेदन प्रक्रिया"
-date: 2026-12-05
-# updated: 2026-12-10          <- post update karein to ye likhein, "Updated" dikhega
-category: recruitment
+title: "Lesson 1: विकास की अवधारणा और बाल विकास के सिद्धांत"
+summary: "इस लेसन में विकास का अर्थ, वृद्धि और विकास में अंतर तथा विकास के मुख्य सिद्धांत उदाहरण सहित पढ़ें।"
+date: 2026-12-08
+category: cdp
+topic: "इकाई 1: बाल विकास"
+lesson: 1
 author: niraj-sidar
-tags: ["cg vacancy", "recruitment"]
-# image: "https://site.com/photo.jpg"    <- ya postimg folder ki file: image: "photo.jpg"
-# imageAlt: "Image ka description"
-# draft: true                            <- true = post site par nahi dikhegi
+tags: ["cdp notes in hindi", "bal vikas", "ctet cdp", "child development"]
+# image: "cdp-lesson-1.png"
+# draft: true
 ---
 
-XYZ Bharti 2026: छत्तीसगढ़ ____ द्वारा ____ पदों पर भर्ती की अधिसूचना जारी। इच्छुक अभ्यर्थी आधिकारिक पोर्टल पर ऑनलाइन आवेदन कर सकते हैं।
+इस लेसन में आप पढ़ेंगे: ____
 
-## XYZ Bharti 2026 - संक्षिप्त विवरण
+## इस लेसन में क्या सीखेंगे
+- बिंदु 1
+- बिंदु 2
 
-2-3 line me भर्ती के बारे me likhein.
+## 1. मुख्य अवधारणा
 
-## 1. महत्वपूर्ण तिथियां (Important Dates)
+विस्तार से समझाएँ।
 
-| **कार्यक्रम** | **तिथि** |
-| --- | --- |
-| ऑनलाइन आवेदन शुरू | **XX नवंबर 2026** |
-| आवेदन की अंतिम तिथि | **XX दिसंबर 2026, सायं 05:00 बजे तक** |
-| प्रवेश पत्र जारी | **XX जनवरी 2027** |
-| लिखित परीक्षा | **XX जनवरी 2027** |
+<div class="box box-info">
 
-## 2. रिक्त पदों का विवरण (Vacancy Details)
-
-| **क्र.** | **पद का नाम** | **कुल पद** |
-| --- | --- | --- |
-| 1 | पद का नाम | XX |
-| 2 | पद का नाम | XX |
-| **योग** | **कुल पद** | **XX** |
-
-## 3. शैक्षणिक योग्यता (Educational Qualification)
-
-### क. पद का नाम
-
-- **शैक्षणिक अर्हता:** ____
-- **अन्य योग्यता:** ____
-
-## 4. आयु सीमा एवं छूट (Age Limit)
-
-- **आयु गणना की तिथि:** **01 जनवरी 2026**
-- **न्यूनतम आयु:** XX वर्ष
-- **अधिकतम आयु:** XX वर्ष (नियमानुसार छूट)
-
-## 5. आवेदन शुल्क (Application Fee)
-
-- **सामान्य वर्ग:** ₹ XXX
-- **OBC:** ₹ XXX
-- **SC / ST / दिव्यांग:** ₹ XXX
-
-> **विशेष सूचना:** कोई ज़रूरी नियम या नोट यहाँ पीले बॉक्स me दिखेगा।
-
-## 6. परीक्षा पद्धति एवं चयन प्रक्रिया
-
-- **परीक्षा पद्धति:** MCQ (ऑफलाइन)
-- **नेगेटिव मार्किंग:** गलत उत्तर पर 1/4 अंक कटेगा
-- **चयन:** लिखित परीक्षा + कौशल परीक्षा
-
-## 7. ऑनलाइन आवेदन कैसे करें
-
-1. आधिकारिक वेबसाइट पर जाएं।
-2. **Online Application** टैब पर क्लिक करें और भर्ती का लिंक चुनें।
-3. नए उपयोगकर्ता **New Registration** करके प्रोफाइल बनाएं।
-4. लॉगिन करके पद चुनें और व्यक्तिगत व शैक्षणिक विवरण भरें।
-5. फोटो, हस्ताक्षर और दस्तावेज अपलोड करें।
-6. ऑनलाइन परीक्षा शुल्क का भुगतान करें।
-7. फॉर्म Preview करके Submit करें और पावती का प्रिंट निकाल लें।
-
-<div class="links-box">
-
-## महत्वपूर्ण लिंक (Important Links)
-
-- 📰 संक्षिप्त विज्ञापन [📥 डाउनलोड](https://example.com/short.pdf)
-- 📄 विस्तृत विज्ञापन [📥 डाउनलोड](https://example.com/notice.pdf)
-- 📚 पाठ्यक्रम (Syllabus) [📥 डाउनलोड](https://example.com/syllabus.pdf)
-- 💻 ऑनलाइन आवेदन करें [Apply Online ↗](https://example.com/apply)
-- 🟢 WhatsApp चैनल [Join ↗](https://example.com/whatsapp)
+**याद रखें:** परीक्षा में बार-बार पूछा जाने वाला बिंदु यहाँ लिखें।
 
 </div>
 
-भर्ती से जुड़ा कोई सवाल हो तो हमसे संपर्क करें। पूरी जानकारी के लिए आधिकारिक अधिसूचना ज़रूर देखें।
+## 2. उदाहरण सहित समझें
+
+| **बिंदु** | **विवरण** |
+| --- | --- |
+| उदाहरण 1 | ____ |
+
+## अभ्यास प्रश्न (MCQ)
+
+1. प्रश्न? 
+   - (A) ____  (B) ____  (C) ____  (D) ____
+   - **उत्तर:** (B)
+
+## सारांश
+
+लेसन की 3-4 मुख्य बातें।
 
 # ------------------------------------------------------------
-#  Extra boxes (kisi bhi post me use karein, andar-bahar khali line zaroori)
-# ------------------------------------------------------------
+#  Extra boxes (andar-bahar khali line zaroori)
 # <div class="box box-info">      (hara-neela: jaankari)
 # <div class="box box-warn">      (peela: dhyan dein)
 # <div class="box box-success">   (hara: steps / safal)

@@ -2,6 +2,7 @@
 title: "Lesson 1: हिंदी भाषा और व्याकरण का सामान्य परिचय: उत्पत्ति, विकास, मनोवैज्ञानिक दृष्टिकोण एवं भाषा के रूप"
 summary: "हिंदी भाषा एवं व्याकरण का संपूर्ण आधारभूत अध्ययन: भाषा की व्युत्पत्ति, परिभाषा, प्रमुख विशेषताएँ, मनोवैज्ञानिक सीखने के चरण (LSRW), मारिया मॉन्टेसरी दृष्टिकोण और भाषा के तीनों भेद (मौखिक, लिखित, सांकेतिक) का विस्तृत विश्लेषण।"
 date: 2026-12-07
+category: hindi-grammar
 author: niraj-sidar
 tags: ["hindi vyakaran", "hindi bhasha ka parichay", "language learning skills", "reet hindi", "sub inspector hindi", "patwar hindi", "school lecturer hindi"]
 image: "hindi-bhasha-evam-vyakaran-parichay.png"

@@ -2,12 +2,14 @@
 import site from '../data/site.json';
 import { getPosts } from '../lib/posts.js';
 import team from '../data/team.json';
+import { getCategories } from '../lib/categories.js';
 import Avatar from './Avatar.astro';
 
 const posts = await getPosts();
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const updates = sorted.slice(0, 8);
-const counts = Object.fromEntries(site.categories.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
+const categories = getCategories();
+const counts = Object.fromEntries(categories.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
 const founder = team.find((m) => m.role.includes('Founder')) || team[0];
 ---
 <aside class="sidebar" aria-label="Sidebar">
@@ -43,7 +45,7 @@ const founder = team.find((m) => m.role.includes('Founder')) || team[0];
   <section class="widget">
     <h2>विषय (Subjects)</h2>
     <ul class="cats">
-      {site.categories.map((c) => (
+      {categories.map((c) => (
         <li><a href={`/${c.slug}/`}><span>{c.icon} {c.label}</span><span class="count">{counts[c.slug]}</span></a></li>
       ))}
     </ul>

@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { getCategories } from '../lib/categories.js';
 const c = site.contact;
 ---
 <footer class="site-footer">
@@ -11,7 +12,7 @@ const c = site.contact;
     <div>
       <h3>विषय</h3>
       <ul>
-        {site.categories.filter((x) => x.group === 'subject').map((x) => (
+        {getCategories().filter((x) => x.group === 'subject').map((x) => (
           <li><a href={`/${x.slug}/`}>{x.label}</a></li>
         ))}
       </ul>

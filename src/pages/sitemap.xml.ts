@@ -1,13 +1,13 @@
 import { getPosts } from '../lib/posts.js';
 import pages from '../data/pages.json';
-import site from '../data/site.json';
+import { getCategories } from '../lib/categories.js';
 
 export async function GET({ site: origin }: { site: URL }) {
   const posts = await getPosts();
   const base = origin.origin;
   const urls: { loc: string; date?: string }[] = [
     { loc: `${base}/` },
-    ...site.categories.map((c) => ({ loc: `${base}/${c.slug}/` })),
+    ...getCategories().map((c) => ({ loc: `${base}/${c.slug}/` })),
     { loc: `${base}/editorial-team/` },
     ...pages.map((p) => ({ loc: `${base}/${p.slug}/` })),
     ...posts.map((p) => ({ loc: `${base}/${p.slug}/`, date: p.updated }))

@@ -2,25 +2,25 @@
 #  NAYE LESSON KA TEMPLATE  (subject ke class / lesson ke liye)
 # ============================================================
 # 1. "---" se shuru hone wale hisse se neeche tak copy karein
-# 2. src/blogpost/post/ me  <lesson-ka-url>.md  naam se save karein
+# 2. src/blogpost/post/<subject-folder>/ me  <lesson-ka-url>.md  naam se save karein
+#    (folder ka naam hi subject/category hai; nayi folder = naya subject, category likhne ki zarurat nahi)
 #    (file ka naam hi URL banta hai: cdp-lesson-1-vikas-ki-avdharna.md -> /cdp-lesson-1-vikas-ki-avdharna/)
 # 3. Image (optional): postimg/ me usi naam se rakhein
 #
 # Zaroori baat:
-#  - category: subject ka slug likhein (neeche list di hai)
+#  - category: likhne ki zarurat nahi, jis folder me file hai wahi category hai
 #  - title ke shuru me "Lesson 1:" likhein -> lesson number apne aap pakad liya jaata hai
 #    (ya alag se  lesson: 1  likh sakte hain)
 #  - Subject page par lessons number ke kram me dikhte hain, har lesson par Pichhla/Agla lesson button aata hai
 #  - topic: (optional) -> subject page par lessons topic ke naam ke neeche group ho jaate hain
 #
-# Subject slugs:  computer-awareness | hindi-grammar | cdp | gk | maths | reasoning | exam-updates | exam-tips
-# Naya subject chahiye to src/data/site.json ke "categories" me ek block jodein.
+# Folders:  computer-awareness | hindi-grammar | cdp | gk | maths | reasoning | exam-updates | exam-tips
+# Naya subject chahiye to bas nayi folder banayein (label/icon badalne ke liye folder me _category.json).
 
 ---
 title: "Lesson 1: विकास की अवधारणा और बाल विकास के सिद्धांत"
 summary: "इस लेसन में विकास का अर्थ, वृद्धि और विकास में अंतर तथा विकास के मुख्य सिद्धांत उदाहरण सहित पढ़ें।"
 date: 2026-12-08
-category: cdp
 topic: "इकाई 1: बाल विकास"
 lesson: 1
 author: niraj-sidar

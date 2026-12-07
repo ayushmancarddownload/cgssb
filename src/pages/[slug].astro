@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Avatar from '../components/Avatar.astro';
 import AutoCover from '../components/AutoCover.astro';
 import site from '../data/site.json';
+import { getCategories } from '../lib/categories.js';
 import { getPosts, lessonsOf, otherPostsOf, groupByTopic, lessonNeighbours } from '../lib/posts.js';
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
@@ -16,7 +17,7 @@ import { personNode, personId, breadcrumbNode, orgId } from '../lib/schema.js';
 export async function getStaticPaths() {
   const posts = await getPosts();
   return [
-    ...site.categories.map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
+    ...getCategories().map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', item: p } })),
     ...pages.map((p) => ({ params: { slug: p.slug }, props: { kind: 'page', item: p } }))
   ];
@@ -32,7 +33,7 @@ const ogCover = kind === 'post' && item.cover ? await getImage({ src: item.cover
 const ogImageUrl = ogCover ? new URL(ogCover.src, Astro.site).href : (kind === 'post' && item.coverUrl ? item.coverUrl : undefined);
 
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const cat = kind === 'post' ? site.categories.find((c) => c.slug === item.category) : null;
+const cat = kind === 'post' ? getCategories().find((c) => c.slug === item.category) : null;
 const related = kind === 'post' ? sorted.filter((p) => p.category === item.category && p.slug !== item.slug).slice(0, 5) : [];
 const lessons = kind === 'category' ? lessonsOf(posts, item.slug) : [];
 const topicGroups = groupByTopic(lessons);

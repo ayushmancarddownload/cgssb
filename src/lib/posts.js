@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import site from '../data/site.json';
 import team from '../data/team.json';
+import { getCategories, folderSlug, prettyName, norm } from './categories.js';
 
 // Homepage par ek page me kitni posts dikhein
 export const POSTS_PER_PAGE = 12;
@@ -13,7 +14,6 @@ for (const [path, mod] of Object.entries(images)) {
 }
 
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s.trim());
-const norm = (s) => String(s ?? '').trim().toLowerCase().replace(/[\s_]+/g, '-');
 
 function findCover(slug, image) {
   if (typeof image === 'string' && image.trim() && !isUrl(image)) {
@@ -35,11 +35,12 @@ function toDate(v, fallback) {
   return fallback;
 }
 
-function pickCategory(v) {
-  const slugs = site.categories.map((c) => c.slug);
+// Folder ke bahar rakhi post ke liye: frontmatter category -> maujooda category (alias/label se), warna fallback
+function pickCategory(v, cats) {
+  const slugs = cats.map((c) => c.slug);
   const n = norm(v);
   if (slugs.includes(n)) return n;
-  const byLabel = site.categories.find((c) => norm(c.label) === n || norm(c.title) === n);
+  const byLabel = cats.find((c) => norm(c.label) === n || norm(c.title) === n);
   if (byLabel) return byLabel.slug;
   const alias = site.categoryAliases?.[n];
   if (alias && slugs.includes(alias)) return alias;
@@ -90,6 +91,7 @@ function summaryFrom(body = '') {
 
 export async function getPosts() {
   const entries = await getCollection('blog');
+  const cats = getCategories();
   const today = new Date();
   return entries
     .map((e) => {
@@ -108,10 +110,10 @@ export async function getPosts() {
         title,
         lesson: li.lesson,
         lessonTitle: li.lessonTitle,
-        topic: String(d.topic || d.chapter || '').trim(),
+        topic: String(d.topic || d.chapter || '').trim() || (d._subfolder ? prettyName(String(d._subfolder)) : ''),
         readMins: Math.max(1, Math.round(words / 180)),
         summary: String(d.summary || d.description || '').trim() || summaryFrom(e.body) || site.description,
-        category: pickCategory(d.category),
+        category: d._folder ? folderSlug(String(d._folder)) : pickCategory(d.category, cats),
         author: pickAuthor(d.author),
         tags: toTags(d.tags),
         date: date.toISOString().slice(0, 10),
@@ -163,7 +165,7 @@ export function lessonNeighbours(posts, post) {
 }
 
 export function subjectStats(posts) {
-  return site.categories.map((c) => {
+  return getCategories().map((c) => {
     const lessons = lessonsOf(posts, c.slug);
     const others = otherPostsOf(posts, c.slug);
     return { ...c, lessons, others, total: lessons.length + others.length };

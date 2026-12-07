@@ -63,23 +63,39 @@ export function postsLoader(options: { dir: string }): Loader {
       const root = fileURLToPath(config.root);
       const dir = path.resolve(root, options.dir);
 
+      // post/ ke andar kisi bhi gehrai ke folder: pehla folder = category, doosra folder (agar ho) = topic
+      const walk = (rel: string[] = []): { full: string; rel: string[] }[] => {
+        const out: { full: string; rel: string[] }[] = [];
+        for (const ent of fs.readdirSync(path.join(dir, ...rel), { withFileTypes: true })) {
+          if (ent.name.startsWith('_') || ent.name.startsWith('.')) continue;
+          if (ent.isDirectory()) out.push(...walk([...rel, ent.name]));
+          else if (/\.(md|markdown)$/i.test(ent.name)) out.push({ full: path.join(dir, ...rel, ent.name), rel: [...rel, ent.name] });
+        }
+        return out;
+      };
+
       const scan = async () => {
         store.clear();
         if (!fs.existsSync(dir)) return;
-        const files = fs
-          .readdirSync(dir)
-          .filter((f) => /\.(md|markdown)$/i.test(f) && !f.startsWith('_') && !f.startsWith('.'));
-        for (const file of files) {
+        const used = new Set<string>();
+        for (const { full, rel } of walk()) {
           try {
-            const full = path.join(dir, file);
+            const file = rel[rel.length - 1];
+            const folders = rel.slice(0, -1);
             const raw = fs.readFileSync(full, 'utf-8');
             const { data, body } = parsePost(raw);
-            const id = slugify(file.replace(/\.(md|markdown)$/i, ''));
+            let id = slugify(file.replace(/\.(md|markdown)$/i, ''));
             if (!id) continue;
+            // alag folders me same file naam ho to URL takrane na paaye
+            if (used.has(id) && folders[0]) id = `${slugify(folders[0])}-${id}`;
+            if (used.has(id)) continue;
+            used.add(id);
             const mtime = fs.statSync(full).mtime;
             const d = data.date ? new Date(String(data.date)) : null;
             if (!d || isNaN(d.getTime())) data.date = mtime.toISOString().slice(0, 10);
             data._added = mtime.getTime();
+            if (folders[0]) data._folder = folders[0];
+            if (folders[1]) data._subfolder = folders[1];
             const rendered = await renderMarkdown(body, { fileURL: pathToFileURL(full) } as any);
             store.set({
               id,
@@ -90,7 +106,7 @@ export function postsLoader(options: { dir: string }): Loader {
               rendered
             });
           } catch (err) {
-            logger.warn(`Post "${file}" padhne me dikkat, skip kiya: ${(err as Error).message}`);
+            logger.warn(`Post "${rel.join('/')}" padhne me dikkat, skip kiya: ${(err as Error).message}`);
           }
         }
       };

@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { getNav } from '../lib/categories.js';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 ---
@@ -11,7 +12,7 @@ const path = Astro.url.pathname;
     </a>
     <nav class="nav" id="nav" aria-label="Main menu">
       <ul>
-        {site.nav.map((n) => (
+        {getNav().map((n) => (
           <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
         ))}
       </ul>

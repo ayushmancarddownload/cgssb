@@ -24,7 +24,7 @@ const next = page < totalPages ? `/page/${page + 1}/` : undefined;
       <div class="wrap">
         <h1>{site.heroTitle}</h1>
         <p class="hero-sub">{site.heroSub}</p>
-        <div class="subject-grid">
+        <div class="subject-grid" id="subjects">
           {subjects.map((s) => (
             <a class="subject-card" href={`/${s.slug}/`}>
               <span class="sc-icon" aria-hidden="true">{s.icon}</span>

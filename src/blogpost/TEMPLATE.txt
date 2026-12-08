@@ -1,0 +1,77 @@
+# ============================================================
+#  NAYE LESSON KA TEMPLATE  (subject ke class / lesson ke liye)
+# ============================================================
+# 1. "---" se shuru hone wale hisse se neeche tak copy karein
+# 2. src/blogpost/post/<subject-folder>/ me  <lesson-ka-url>.md  naam se save karein
+#    (folder ka naam hi subject/category hai; nayi folder = naya subject, category likhne ki zarurat nahi)
+#    (file ka naam hi URL banta hai: cdp-lesson-1-vikas-ki-avdharna.md -> /cdp-lesson-1-vikas-ki-avdharna/)
+# 3. Image (optional): postimg/ me usi naam se rakhein
+#
+# Zaroori baat:
+#  - category: likhne ki zarurat nahi, jis folder me file hai wahi category hai
+#  - title ke shuru me "Lesson 1:" likhein -> lesson number apne aap pakad liya jaata hai
+#    (ya alag se  lesson: 1  likh sakte hain)
+#  - Subject page par lessons number ke kram me dikhte hain, har lesson par Pichhla/Agla lesson button aata hai
+#  - topic: (optional) -> subject page par lessons topic ke naam ke neeche group ho jaate hain
+#
+# Folders:  computer-awareness | hindi-grammar | cdp | gk | maths | reasoning | exam-updates | exam-tips
+# Naya subject chahiye to bas nayi folder banayein (label/icon badalne ke liye folder me _category.json).
+
+---
+title: "Lesson 1: विकास की अवधारणा और बाल विकास के सिद्धांत"
+summary: "इस लेसन में विकास का अर्थ, वृद्धि और विकास में अंतर तथा विकास के मुख्य सिद्धांत उदाहरण सहित पढ़ें।"
+date: 2026-12-08
+topic: "इकाई 1: बाल विकास"
+lesson: 1
+author: niraj-sidar
+tags: ["cdp notes in hindi", "bal vikas", "ctet cdp", "child development"]
+# image: "cdp-lesson-1.png"
+# draft: true
+---
+
+इस लेसन में आप पढ़ेंगे: ____
+
+## इस लेसन में क्या सीखेंगे
+- बिंदु 1
+- बिंदु 2
+
+## 1. मुख्य अवधारणा
+
+विस्तार से समझाएँ।
+
+<div class="box box-info">
+
+**याद रखें:** परीक्षा में बार-बार पूछा जाने वाला बिंदु यहाँ लिखें।
+
+</div>
+
+## 2. उदाहरण सहित समझें
+
+| **बिंदु** | **विवरण** |
+| --- | --- |
+| उदाहरण 1 | ____ |
+
+## अभ्यास प्रश्न (MCQ)
+
+1. प्रश्न? 
+   - (A) ____  (B) ____  (C) ____  (D) ____
+   - **उत्तर:** (B)
+
+## सारांश
+
+लेसन की 3-4 मुख्य बातें।
+
+# ------------------------------------------------------------
+#  Extra boxes (andar-bahar khali line zaroori)
+# <div class="box box-info">      (hara-neela: jaankari)
+# <div class="box box-warn">      (peela: dhyan dein)
+# <div class="box box-success">   (hara: steps / safal)
+# <div class="box box-danger">    (laal: savdhani)
+#
+# FAQ:
+# <details class="faq">
+# <summary>Sawal?</summary>
+#
+# Jawab yahan.
+#
+# </details>

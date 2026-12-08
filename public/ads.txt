@@ -1,0 +1,2 @@
+# AdSense approve hone ke baad yahan apni line daalein (pub-XXXXXXXXXXXXXXXX ki jagah apna Publisher ID):
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

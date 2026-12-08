@@ -1,9 +1,14 @@
 import { defineConfig } from 'astro/config';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
-// Apna domain yahan daalein (canonical, sitemap aur schema ke liye)
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://exmppr.in',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  compressHTML: true
+  compressHTML: true,
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex]
+  }
 });

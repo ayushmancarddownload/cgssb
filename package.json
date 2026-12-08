@@ -9,6 +9,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/hind": "^5.3.0",
+    "astro": "^5.0.0",
+    "katex": "^0.16.47",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "niraj-sidar",
+    "name": "Niraj Sidar",
+    "role": "CEO & Founder",
+    "group": "Leadership",
+    "initials": "NS",
+    "color": "teal",
+    "photo": "/team/niraj-sidar.jpg",
+    "shortBio": "exmppr के संस्थापक। वेबसाइट, प्रकाशन नीति और हर लेसन की गुणवत्ता की ज़िम्मेदारी इन्हीं के पास है।",
+    "bio": [
+      "Niraj Sidar exmppr के संस्थापक हैं। वे विषय अनुसार परीक्षा तैयारी की सामग्री, यानी विस्तृत लेसन, नोट्स और प्रैक्टिस प्रश्न, सरल हिंदी में एक ही जगह पहुँचाने के उद्देश्य से इस वेबसाइट को चलाते हैं।",
+      "वेबसाइट की तकनीकी बनावट, प्रकाशन नीति और हर लेसन की गुणवत्ता की अंतिम ज़िम्मेदारी इन्हीं की है। लेसन प्रकाशित होने से पहले तथ्यों और उदाहरणों की जाँच करना इनकी प्राथमिकता है।"
+    ],
+    "education": [
+      "M.A. (2022), Mahatma Gandhi Arts & Science College, Kharsia",
+      "B.Sc. (2018), Mahatma Gandhi Arts & Science College, Kharsia",
+      "ITI COPA (2019), Govt. ITI, Kharsia"
+    ],
+    "expertise": [
+      "Web Development",
+      "SEO & Content Strategy",
+      "Publishing Policy",
+      "Exam Preparation Content"
+    ],
+    "location": "छत्तीसगढ़, भारत"
+  },
+  {
+    "id": "anita-sidar",
+    "name": "Anita Sidar",
+    "role": "Author",
+    "group": "Authors",
+    "initials": "AS",
+    "color": "amber",
+    "photo": "/team/anita-sidar.jpg",
+    "shortBio": "exmppr पर कंप्यूटर, GK और अन्य विषयों के लेसन, नोट्स और प्रैक्टिस सेट लिखती हैं।",
+    "bio": [
+      "Anita Sidar exmppr की लेखिका हैं। वे कंप्यूटर, सामान्य ज्ञान और अन्य विषयों के लेसन, नोट्स और प्रैक्टिस प्रश्न तैयार करती हैं।",
+      "हर लेसन लिखते समय वे मान्य पाठ्यपुस्तकों और आधिकारिक पाठ्यक्रम को आधार बनाती हैं, ताकि पाठकों को सही और समझने में आसान जानकारी मिले।"
+    ],
+    "expertise": [
+      "Computer Awareness",
+      "General Knowledge",
+      "Study Notes & MCQ"
+    ],
+    "location": "छत्तीसगढ़, भारत"
+  }
+]

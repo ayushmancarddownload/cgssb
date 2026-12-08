@@ -1,79 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostTable from '../components/PostTable.astro';
-import Sidebar from '../components/Sidebar.astro';
-import Avatar from '../components/Avatar.astro';
-import AutoCover from '../components/AutoCover.astro';
 import site from '../data/site.json';
-import { getCategories } from '../lib/categories.js';
-import { getPosts, lessonsOf, otherPostsOf, groupByTopic, lessonNeighbours } from '../lib/posts.js';
-import { render } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
+import posts from '../data/posts.json';
 import pages from '../data/pages.json';
-import team from '../data/team.json';
 import { fmtDate } from '../lib/format.js';
-import { personNode, personId, breadcrumbNode, orgId } from '../lib/schema.js';
 
-export async function getStaticPaths() {
-  const posts = await getPosts();
+export function getStaticPaths() {
   return [
-    ...getCategories().map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
+    ...site.categories.map((c) => ({ params: { slug: c.slug }, props: { kind: 'category', item: c } })),
     ...posts.map((p) => ({ params: { slug: p.slug }, props: { kind: 'post', item: p } })),
     ...pages.map((p) => ({ params: { slug: p.slug }, props: { kind: 'page', item: p } }))
   ];
 }
 
 const { kind, item } = Astro.props;
-const posts = await getPosts();
-const Content = kind === 'post' ? (await render(item.entry)).Content : null;
-const origin = Astro.site.origin;
-const path = Astro.url.pathname;
-const url = new URL(path, Astro.site).href;
-const ogCover = kind === 'post' && item.cover ? await getImage({ src: item.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
-const ogImageUrl = ogCover ? new URL(ogCover.src, Astro.site).href : (kind === 'post' && item.coverUrl ? item.coverUrl : undefined);
-
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const cat = kind === 'post' ? getCategories().find((c) => c.slug === item.category) : null;
+const cat = kind === 'post' ? site.categories.find((c) => c.slug === item.category) : null;
 const related = kind === 'post' ? sorted.filter((p) => p.category === item.category && p.slug !== item.slug).slice(0, 5) : [];
-const lessons = kind === 'category' ? lessonsOf(posts, item.slug) : [];
-const topicGroups = groupByTopic(lessons);
-const otherPosts = kind === 'category' ? otherPostsOf(posts, item.slug) : [];
-const courseList = kind === 'post' && item.lesson !== null ? lessonsOf(posts, item.category) : [];
-const { prev: prevLesson, next: nextLesson } = kind === 'post' ? lessonNeighbours(posts, item) : { prev: null, next: null };
-const author = kind === 'post' ? team.find((m) => m.id === (item.author || 'anita-sidar')) : null;
+const catPosts = kind === 'category' ? sorted.filter((p) => p.category === item.slug) : [];
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 
-const crumbs = [{ name: 'Home', path: '/' }];
-if (kind === 'post') crumbs.push({ name: cat.label, path: `/${cat.slug}/` });
-crumbs.push({ name: kind === 'category' ? item.label : item.title, path });
+const schema = kind === 'post' ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  datePublished: item.date,
+  dateModified: item.date,
+  mainEntityOfPage: pageUrl,
+  publisher: { '@type': 'Organization', name: site.name }
+} : null;
 
-const schema = [breadcrumbNode(origin, crumbs)];
-if (kind === 'post') {
-  schema.push(personNode(origin, author));
-  schema.push({
-    '@type': 'Article',
-    '@id': `${url}#article`,
-    headline: item.title,
-    description: item.summary,
-    datePublished: item.date,
-    dateModified: item.updated,
-    inLanguage: 'hi-IN',
-    articleSection: cat.title,
-    image: [ogImageUrl || `${origin}/og-image.png`],
-    author: { '@id': personId(origin, author.id) },
-    publisher: { '@id': orgId(origin) },
-    isPartOf: { '@id': `${url}#webpage` },
-    mainEntityOfPage: { '@id': `${url}#webpage` }
-  });
-}
-
-const pageType = kind === 'category' ? 'CollectionPage' : kind === 'page' ? item.type : 'WebPage';
-const c = site.contact;
-const fill = (s = '') => s
-  .replaceAll('{{name}}', site.name).replaceAll('{{domain}}', site.domain)
-  .replaceAll('{{email}}', c.email).replaceAll('{{phone}}', c.phone).replaceAll('{{address}}', c.address);
-const description = kind === 'post' ? item.summary : kind === 'page' ? fill(item.description) : undefined;
+const title = kind === 'category' ? item.title : item.title;
+const description = kind === 'post' ? item.summary : undefined;
 ---
-<Base title={item.title} description={description} schema={schema} pageType={pageType} image={ogImageUrl} ogType={kind === 'post' ? 'article' : 'website'}>
+<Base title={title} description={description} schema={schema}>
   <main id="content">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -83,154 +44,43 @@ const description = kind === 'post' ? item.summary : kind === 'page' ? fill(item
       </nav>
 
       {kind === 'category' && (
-        <div class="layout">
-          <section>
-            <header class="subject-head">
-              <span class="sh-icon" aria-hidden="true">{item.icon}</span>
-              <div>
-                <h1>{item.title}</h1>
-                <p>{item.desc}</p>
-              </div>
-            </header>
-
-            {lessons.length > 0 && (
-              <>
-                <h2 class="section-title">लेसन (क्रम से पढ़ें)</h2>
-                <p class="course-note">{lessons.length} लेसन उपलब्ध · पहले लेसन से शुरू करके क्रम से पढ़ें।</p>
-                {topicGroups.map((g) => (
-                  <div class="panel lesson-panel">
-                    {g.name && <h3 class="topic-name">{g.name}</h3>}
-                    <ol class="lesson-list">
-                      {g.lessons.map((l) => (
-                        <li>
-                          <a href={`/${l.slug}/`}>
-                            <span class="ln">Lesson {l.lesson}</span>
-                            <span class="lt">{l.lessonTitle}</span>
-                            <span class="lm">{l.readMins} मिनट पढ़ना</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                ))}
-              </>
-            )}
-
-            {otherPosts.length > 0 && (
-              <>
-                <h2 class="section-title" style={lessons.length ? 'margin-top:26px' : ''}>{lessons.length ? 'प्रैक्टिस सेट और अन्य पोस्ट' : 'सभी पोस्ट'}</h2>
-                <div class="panel"><PostTable posts={otherPosts} /></div>
-              </>
-            )}
-
-            {lessons.length === 0 && otherPosts.length === 0 && (
-              <div class="panel coming-soon">
-                <p><strong>इस विषय के लेसन जल्द आ रहे हैं।</strong></p>
-                <p>तब तक दूसरे विषय देखें।</p>
-                <p><a class="btn" href="/">सभी विषय देखें</a></p>
-              </div>
-            )}
-          </section>
-          <Sidebar />
-        </div>
+        <>
+          <h1 class="section-title">{item.title}</h1>
+          <div class="panel"><PostTable posts={catPosts} /></div>
+        </>
       )}
 
       {kind === 'post' && (
-        <div class="layout">
-          <div>
-            <article class="panel article">
-              <a class="chip cat-chip" href={`/${cat.slug}/`}>{cat.icon} {cat.label}</a>
-              {item.lesson !== null && <span class="chip lesson-chip">Lesson {item.lesson}</span>}
-              <h1>{item.title}</h1>
-              <div class="meta byline">
-                <span>By <a href={`/editorial-team/#${author.id}`}>{author.name}</a></span>
-                <span aria-hidden="true">|</span>
-                <span>On {fmtDate(item.date)}</span>
-                <span aria-hidden="true">|</span>
-                <span>{item.readMins} मिनट पढ़ना</span>
-                {item.updated !== item.date && <><span aria-hidden="true">|</span><span>Updated {fmtDate(item.updated)}</span></>}
-              </div>
-              <figure class="post-cover">
-                {item.cover
-                  ? <Image src={item.cover} alt={item.imageAlt || item.title} width={900} loading="eager" fetchpriority="high" />
-                  : item.coverUrl
-                    ? <img src={item.coverUrl} alt={item.imageAlt || item.title} width="900" height="506" loading="eager" fetchpriority="high" decoding="async" />
-                    : <AutoCover title={item.title} slug={item.slug} category={cat.label} catSlug={cat.slug} date={fmtDate(item.date)} domain={site.domain} />}
-              </figure>
-              <a class="wa-bar" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path d="M14 33l1.6-5.2A10.5 10.5 0 1 1 19.4 31.6z" fill="#1fa855"/></svg>
-                <span>Join WhatsApp</span><span class="wa-join">Join</span>
-              </a>
-              <div class="prose"><Content /></div>
-              {(prevLesson || nextLesson) && (
-                <nav class="lesson-nav" aria-label="Lesson navigation">
-                  {prevLesson ? <a class="ln-prev" href={`/${prevLesson.slug}/`}><small>« पिछला लेसन · Lesson {prevLesson.lesson}</small><span>{prevLesson.lessonTitle}</span></a> : <span></span>}
-                  {nextLesson ? <a class="ln-next" href={`/${nextLesson.slug}/`}><small>अगला लेसन · Lesson {nextLesson.lesson} »</small><span>{nextLesson.lessonTitle}</span></a> : <span></span>}
-                </nav>
-              )}
-              {item.tags.length > 0 && (
-                <div class="post-tags">{item.tags.map((t) => <span class="tag">{t}</span>)}</div>
-              )}
-              <p>
-                <a class="btn amber" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + url)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
-              </p>
-              <div class="author-box">
-                <Avatar member={author} size="lg" />
-                <div>
-                  <strong><a href={`/editorial-team/#${author.id}`}>{author.name}</a></strong> · {author.role}
-                  <p>{author.shortBio}</p>
-                </div>
-              </div>
-            </article>
-            {courseList.length > 1 && (
-              <section style="margin-top:24px">
-                <h2 class="section-title">{cat.label}: सभी लेसन</h2>
-                <ol class="lesson-list panel">
-                  {courseList.map((l) => (
-                    <li class={l.slug === item.slug ? 'current' : undefined}>
-                      <a href={`/${l.slug}/`} aria-current={l.slug === item.slug ? 'page' : undefined}>
-                        <span class="ln">Lesson {l.lesson}</span>
-                        <span class="lt">{l.lessonTitle}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-            {related.length > 0 && courseList.length < 2 && (
-              <section style="margin-top:24px">
-                <h2 class="section-title">Related Posts</h2>
-                <ul class="updates panel">
-                  {related.map((p) => <li><a href={`/${p.slug}/`}>{p.title}<small class="rel-date">{fmtDate(p.date)}</small></a></li>)}
-                </ul>
-              </section>
-            )}
-          </div>
-          <Sidebar />
-        </div>
+        <>
+          <article class="panel article">
+            <h1>{item.title}</h1>
+            <div class="meta">
+              <span>{fmtDate(item.date)}</span>
+              <a class="chip" href={`/${cat.slug}/`}>{cat.label}</a>
+            </div>
+            <p>{item.summary}</p>
+            <p>
+              <a class="btn" href={`https://wa.me/?text=${encodeURIComponent(item.title + ' ' + pageUrl)}`} target="_blank" rel="noopener noreferrer">WhatsApp पर शेयर करें</a>
+            </p>
+          </article>
+          {related.length > 0 && (
+            <section style="margin-top:24px">
+              <h2 class="section-title">Related Posts</h2>
+              <ul class="updates panel">
+                {related.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+              </ul>
+            </section>
+          )}
+        </>
       )}
 
       {kind === 'page' && (
-        <article class="panel article policy">
+        <article class="panel article">
           <h1>{item.title}</h1>
-          <p class="updated">अंतिम अपडेट: {item.updated}</p>
-          {item.intro && <p class="lead" set:html={fill(item.intro)} />}
-          {item.contact && (
-            <ul class="contact-cards">
-              <li><span>Email</span><a href={`mailto:${c.email}`}>{c.email}</a></li>
-              <li><span>फ़ोन</span><a href={`tel:${c.phoneTel}`}>{c.phone}</a></li>
-              <li><span>WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">मैसेज भेजें</a></li>
-              <li><span>पता</span>{c.address}</li>
-            </ul>
+          {item.body.map((t) => <p>{t}</p>)}
+          {item.slug === 'contact-us' && (
+            <p>Email : <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />WhatsApp : {site.contact.whatsapp}<br />Address : {site.contact.address}</p>
           )}
-          {item.sections.map((s) => (
-            <section>
-              <h2>{s.heading}</h2>
-              {(s.paragraphs || []).map((x) => <p set:html={fill(x)} />)}
-              {s.list && <ul>{s.list.map((x) => <li set:html={fill(x)} />)}</ul>}
-            </section>
-          ))}
-          {item.slug === 'about-us' && <p><a class="btn" href="/editorial-team/">Editorial Team देखें</a></p>}
         </article>
       )}
     </div>

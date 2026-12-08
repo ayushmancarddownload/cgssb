@@ -1,7 +1,6 @@
-import { getPosts } from '../lib/posts.js';
+import posts from '../data/posts.json';
 
-export async function GET() {
-  const posts = await getPosts();
+export function GET() {
   const out = posts.map(({ slug, title }) => ({ slug, title }));
   return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });
 }

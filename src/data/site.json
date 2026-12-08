@@ -1,153 +1,55 @@
 {
-  "name": "exmppr",
-  "domain": "exmppr.in",
-  "tagline": "Subject-wise Exam Preparation in Hindi",
-  "heroTitle": "विषय अनुसार परीक्षा तैयारी",
-  "description": "exmppr पर कंप्यूटर, हिंदी व्याकरण, CDP, सामान्य ज्ञान, गणित और रीजनिंग के विस्तृत लेसन, नोट्स और MCQ सरल हिंदी में, ताकि आप प्रतियोगी और शिक्षक भर्ती परीक्षाओं की तैयारी क्रम से कर सकें।",
-  "categories": [
-    {
-      "slug": "computer-awareness",
-      "label": "कंप्यूटर",
-      "title": "Computer Awareness",
-      "icon": "💻",
-      "group": "subject",
-      "desc": "कंप्यूटर की बेसिक से एडवांस जानकारी: हार्डवेयर, सॉफ्टवेयर, MS Office, इंटरनेट और परीक्षा में पूछे जाने वाले प्रश्न।",
-      "navLabel": "कंप्यूटर"
-    },
-    {
-      "slug": "hindi-grammar",
-      "label": "हिंदी व्याकरण",
-      "title": "Hindi Grammar",
-      "icon": "📖",
-      "group": "subject",
-      "desc": "हिंदी भाषा और व्याकरण: वर्ण, शब्द, संधि, समास, कारक, काल और मुहावरे, उदाहरण सहित।",
-      "navLabel": "हिंदी व्याकरण"
-    },
-    {
-      "slug": "cdp",
-      "label": "CDP (बाल विकास)",
-      "title": "Child Development & Pedagogy",
-      "icon": "🧒",
-      "group": "subject",
-      "desc": "बाल विकास एवं शिक्षाशास्त्र: विकास के सिद्धांत, सीखने के सिद्धांत, मनोविज्ञान और शिक्षण विधियाँ।",
-      "navLabel": "CDP"
-    },
-    {
-      "slug": "gk",
-      "label": "सामान्य ज्ञान",
-      "title": "General Knowledge",
-      "icon": "🌏",
-      "group": "subject",
-      "desc": "इतिहास, भूगोल, राजव्यवस्था, विज्ञान और चालू विषयों का सामान्य ज्ञान, प्रश्न-उत्तर और मॉक टेस्ट के साथ।",
-      "navLabel": "GK"
-    },
-    {
-      "slug": "maths",
-      "label": "गणित",
-      "title": "Mathematics",
-      "icon": "➗",
-      "group": "subject",
-      "desc": "अंकगणित और गणित के सूत्र, ट्रिक्स और हल किए हुए उदाहरण।",
-      "navLabel": "गणित"
-    },
-    {
-      "slug": "reasoning",
-      "label": "रीजनिंग",
-      "title": "Reasoning",
-      "icon": "🧠",
-      "group": "subject",
-      "desc": "तार्किक और विश्लेषणात्मक रीजनिंग: श्रृंखला, कोडिंग-डिकोडिंग, रक्त संबंध, दिशा और पज़ल।",
-      "navLabel": "रीजनिंग"
-    },
-    {
-      "slug": "exam-updates",
-      "label": "परीक्षा अपडेट",
-      "title": "Exam Updates",
-      "icon": "📰",
-      "group": "other",
-      "desc": "परीक्षा से जुड़ी सूचनाएँ: भर्ती, एडमिट कार्ड, परीक्षा कैलेंडर और नोटिस।",
-      "navLabel": "Exam Updates"
-    },
-    {
-      "slug": "exam-tips",
-      "label": "परीक्षा टिप्स",
-      "title": "Exam Tips & Motivation",
-      "icon": "🎯",
-      "group": "other",
-      "desc": "तैयारी की रणनीति, अनुशासन, समय प्रबंधन और प्रेरणा से जुड़े लेख।",
-      "navLabel": "Tips"
-    }
+  "name": "CGSSB",
+  "tagline": "Chhattisgarh Staff Selection Board Notification",
+  "description": "छत्तीसगढ़ कर्मचारी चयन मण्डल (CGSSB) की भर्ती, एडमिट कार्ड, रिजल्ट, सिलेबस, पुराने प्रश्न पत्र और छत्तीसगढ़ GK की ताज़ा जानकारी।",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Chhattisgarh GK", "href": "/chhattisgarh-gk/" },
+    { "label": "Recruitment", "href": "/recruitment/" },
+    { "label": "Question Paper", "href": "/previous-year-question-papers/" },
+    { "label": "Current Affairs", "href": "/current-affairs/" },
+    { "label": "Admit Card", "href": "/admit-card/" },
+    { "label": "Syllabus", "href": "/syllabus/" },
+    { "label": "Mock Test", "href": "/mock-test/" }
   ],
-  "adsense": {
-    "client": ""
-  },
-  "whatsappUrl": "https://wa.me/916264714354",
-  "about": "exmppr विषय अनुसार परीक्षा तैयारी की वेबसाइट है। यहाँ हर विषय के विस्तृत लेसन, नोट्स और प्रैक्टिस प्रश्न सरल हिंदी में क्रम से उपलब्ध हैं। परीक्षा से जुड़ी किसी भी अधिसूचना के लिए आधिकारिक वेबसाइट ज़रूर जाँचें।",
+  "categories": [
+    { "slug": "chhattisgarh-gk", "label": "छत्तीसगढ़ GK", "title": "Chhattisgarh GK" },
+    { "slug": "recruitment", "label": "Recruitment", "title": "Recruitment" },
+    { "slug": "previous-year-question-papers", "label": "Question Paper", "title": "Previous Year Question Papers" },
+    { "slug": "current-affairs", "label": "Current Affairs", "title": "Current Affairs" },
+    { "slug": "admit-card", "label": "Admit Card", "title": "Admit Card" },
+    { "slug": "syllabus", "label": "Syllabus", "title": "Syllabus" },
+    { "slug": "mock-test", "label": "Mock Test", "title": "Mock Test" }
+  ],
+  "quickLinks": [
+    { "label": "CGSSB Profile Login", "href": "https://vyapamprofile.cgstate.gov.in/online/", "external": true },
+    { "label": "समूह 02 संक्षिप्त विज्ञापन जारी", "href": "https://vyapamcg.cgstate.gov.in/", "external": true },
+    { "label": "RESULT", "href": "https://vyapamcg.cgstate.gov.in/Post?PostID=RESULT", "external": true },
+    { "label": "CGSSB Exam Calendar", "href": "/cgssb-exam-calendar-2027/" },
+    { "label": "नौकरी भर्ती", "href": "/recruitment/" },
+    { "label": "CGSSB Group 2 Recruitment", "href": "/recruitment/" },
+    { "label": "Syllabus", "href": "/syllabus/" },
+    { "label": "पुराने प्रश्न पत्र", "href": "/previous-year-question-papers/" }
+  ],
+  "whatsappUrl": "https://www.whatsapp.com/channel/0029VaI5pn0HFxP2PkcmGF1A",
+  "about": "हमारी टीम में छत्तीसगढ़ की प्रतियोगी परीक्षाओं के अनुभवी शिक्षक और विषय विशेषज्ञ शामिल हैं। हम छात्रों तक सही जानकारी पहुँचाने के लिए आधिकारिक सरकारी स्रोतों से डेटा एकत्र करते हैं और गहन जांच-परख के बाद ही हर अपडेट व स्टडी मटेरियल पब्लिश करते हैं।",
   "contact": {
-    "email": "support@exmppr.in",
-    "phone": "+91 6264714354",
-    "phoneTel": "+916264714354",
-    "address": "Raigarh, Chhattisgarh",
-    "city": "Raigarh",
-    "region": "Chhattisgarh",
-    "country": "IN"
+    "email": "cgssb05@gmail.com",
+    "whatsapp": "91 9109266750",
+    "address": "Chhattisgarh Kawardha"
   },
   "footerLinks": [
-    {
-      "label": "About Us",
-      "href": "/about-us/"
-    },
-    {
-      "label": "Editorial Team",
-      "href": "/editorial-team/"
-    },
-    {
-      "label": "Editorial Policy",
-      "href": "/editorial-policy/"
-    },
-    {
-      "label": "Contact us",
-      "href": "/contact-us/"
-    },
-    {
-      "label": "Disclaimer",
-      "href": "/disclaimer/"
-    },
-    {
-      "label": "Privacy Policy",
-      "href": "/privacy-policy/"
-    },
-    {
-      "label": "Terms and conditions",
-      "href": "/terms-and-conditions/"
-    },
-    {
-      "label": "DMCA Policy",
-      "href": "/dmca-policy/"
-    }
+    { "label": "About Us", "href": "/about-us/" },
+    { "label": "Contact us", "href": "/contact-us/" },
+    { "label": "Disclaimer", "href": "/disclaimer/" },
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms and conditions", "href": "/terms-and-conditions/" }
   ],
-  "heroSub": "हर विषय के विस्तृत लेसन, नोट्स और प्रैक्टिस प्रश्न — सरल हिंदी में, क्रम से पढ़ें।",
-  "categoryAliases": {
-    "chhattisgarh-gk": "gk",
-    "mock-test": "gk",
-    "general-knowledge": "gk",
-    "computer": "computer-awareness",
-    "education": "computer-awareness",
-    "computer-gk": "computer-awareness",
-    "hindi": "hindi-grammar",
-    "hindi-vyakaran": "hindi-grammar",
-    "math": "maths",
-    "mathematics": "maths",
-    "reasoning-aptitude": "reasoning",
-    "recruitment": "exam-updates",
-    "admit-card": "exam-updates",
-    "syllabus": "exam-updates",
-    "current-affairs": "exam-updates",
-    "previous-year-question-papers": "exam-updates",
-    "self-help": "exam-tips",
-    "self-improvement": "exam-tips",
-    "blogging-guide": "exam-tips",
-    "motivation": "exam-tips"
-  },
-  "fallbackCategory": "gk"
+  "social": [
+    { "label": "Facebook", "href": "https://www.facebook.com" },
+    { "label": "WhatsApp", "href": "https://www.whatsapp.com/channel/0029VaI5pn0HFxP2PkcmGF1A" },
+    { "label": "LinkedIn", "href": "https://in.linkedin.com" },
+    { "label": "YouTube", "href": "https://www.youtube.com/@ALLGK" },
+    { "label": "Telegram", "href": "https://t.me/CgnewVacancy" }
+  ]
 }

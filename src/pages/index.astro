@@ -1,4 +1,45 @@
 ---
-import HomePage from '../components/HomePage.astro';
+import Base from '../layouts/Base.astro';
+import Ticker from '../components/Ticker.astro';
+import PostTable from '../components/PostTable.astro';
+import site from '../data/site.json';
+import posts from '../data/posts.json';
+
+const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+const flash = sorted.slice(0, 5);
+const updates = sorted.slice(0, 10);
 ---
-<HomePage page={1} />
+<Base>
+  <Ticker items={flash} />
+  <section class="hero">
+    <div class="wrap">
+      <h1>{site.tagline}</h1>
+      <div class="quick">
+        {site.quickLinks.map((q) => (
+          <a href={q.href} target={q.external ? '_blank' : undefined} rel={q.external ? 'noopener noreferrer' : undefined}>{q.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <main id="content">
+    <div class="wrap">
+      <h2 class="section-title">Latest Posts</h2>
+      <div class="panel"><PostTable posts={sorted} /></div>
+
+      <div class="cols">
+        <section>
+          <h2 class="section-title">Latest Updates</h2>
+          <ul class="updates panel">
+            {updates.map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}
+          </ul>
+        </section>
+        <aside class="wa">
+          <h2>Join WhatsApp Group</h2>
+          <p>Get Instant Job Alerts!</p>
+          <a class="btn" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Join Now</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+</Base>

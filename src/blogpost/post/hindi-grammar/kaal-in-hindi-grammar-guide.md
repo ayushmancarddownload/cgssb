@@ -1,5 +1,5 @@
 ---
-title: "Kaal in Hindi Grammar: काल की परिभाषा, भेद, पहचान के Tricks और 100+ उदाहरण (Complete Guide)"
+title: "Lesson 24: Kaal in Hindi Grammar: काल की परिभाषा, भेद, पहचान के Tricks और 100+ उदाहरण (Complete Guide)"
 summary: "हिन्दी व्याकरण में काल (Tense) की संपूर्ण जानकारी: काल की परिभाषा, वर्तमान, भूत और भविष्यत् काल के सभी भेद, पहचानने की आसान Tricks, तुलनात्मक चार्ट और परीक्षा के लिए Practice Questions."
 date: 2026-12-09
 category: hindi-grammar

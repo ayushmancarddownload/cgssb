@@ -9,7 +9,7 @@ image: "pratyay-hindi-grammar-guide.png"
 imageAlt: "प्रत्यय - Pratyay in Hindi Grammar Guide"
 ---
 
-हिन्दी व्याकरण (Hindi Grammar) में नए शब्दों के निर्माण (Word Formation) की प्रक्रिया अत्यंत समृद्ध और वैज्ञानिक है। किसी भी भाषा के शब्द भंडार (Vocabulary) को बढ़ाने के लिए मुख्यतः चार साधनों का उपयोग किया जाता है — संधि, [समास](https://exmppr.in/samas-hindi-vyakaran-complete-guide-part9/), उपसर्ग और **प्रत्यय (Pratyay)**। 
+हिन्दी व्याकरण (Hindi Grammar) में नए शब्दों के निर्माण (Word Formation) की प्रक्रिया अत्यंत समृद्ध और वैज्ञानिक है। किसी भी भाषा के शब्द भंडार (Vocabulary) को बढ़ाने के लिए मुख्यतः चार साधनों का उपयोग किया जाता है — [संधि](https://exmppr.in/sandhi-hindi-vyakaran-complete-guide/), [समास](https://exmppr.in/samas-hindi-vyakaran-complete-guide-part9/), [उपसर्ग](https://exmppr.in/upsarg-hindi-vyakaran-guide/) और **प्रत्यय (Pratyay)**। 
 
 विभिन्न प्रतियोगी परीक्षाओं (जैसे CTET, State TET, REET, UP Police, SSC GD, CG Vyapam, UPSC/State PSC) तथा स्कूल बोर्ड परीक्षाओं में प्रत्यय से जुड़े प्रश्न अनिवार्य रूप से पूछे जाते हैं। कई बार परीक्षार्थी मूल शब्द और प्रत्यय को अलग करने में या 'कृत्' और 'तद्धित' प्रत्यय के सूक्ष्म अंतर को समझने में गलती कर बैठते हैं।
 

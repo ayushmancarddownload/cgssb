@@ -5,7 +5,7 @@ date: 2026-12-10
 category: ctet-cdp
 author: niraj-sidar
 tags: ["ctet", "cdp", "intelligence", "multiple intelligence", "howard gardner", "iq", "ctet notes"]
-image: "ctet-cdp-chapter-7-intelligence-multi-dimensional.png"
+image: "ctet-cdp-chapter-7-intelligence-multi-dimensional"
 imageAlt: "CTET CDP Chapter 7 - बुद्धि के निर्माण का विवेचनात्मक संदर्श एवं बहुआयामी बुद्धि"
 ---
 

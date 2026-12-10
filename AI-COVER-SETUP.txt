@@ -1,0 +1,30 @@
+AI COVER IMAGE - EK BAAR KA SETUP (5 minute)
+=============================================
+Har post ke liye alag, asli AI image apne aap banegi. Aapko bas 2 cheez GitHub me daalni hain.
+
+1) Cloudflare se 2 cheez lijiye (dash.cloudflare.com)
+   a. Account ID: login ke baad left menu me "Workers & Pages" kholiye,
+      right side me "Account ID" dikhega -> copy.
+   b. API Token: upar right profile icon -> "My Profile" -> "API Tokens"
+      -> "Create Token" -> "Workers AI" wala template -> "Use template"
+      -> neeche "Continue to summary" -> "Create Token" -> token copy.
+      (Token sirf ek baar dikhta hai, kahin likh lein.)
+
+2) GitHub repo me daaliye
+   Repo kholiye -> Settings -> Secrets and variables -> Actions
+   -> "New repository secret"
+      Name: CF_ACCOUNT_ID    Value: (Account ID)
+      Name: CF_API_TOKEN     Value: (Token)
+
+3) Bas. Ab jab bhi push karenge:
+   - jin posts ki image nahi hai unki image ban kar src/blogpost/postimg/ me save hogi
+   - site par cover, WhatsApp/Google preview (og:image) sab me wahi image aayegi
+   - Actions tab me "Generate AI cover images" step me dikhega kaun si image bani
+
+Kisi post ki image pasand nahi aayi?
+   postimg/ se us post ki .jpg delete karke post ke upar (frontmatter me) likhein:
+     imagePrompt: "English me jo image chahiye uska description"
+   aur push kar dein. Nayi image ban jaayegi.
+
+Free limit: roz lagbhag 100 image. Zyada posts hon to baaki agle din ke push par banengi.
+API key kabhi bhi code me ya chat me na likhein, sirf GitHub Secrets me.

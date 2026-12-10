@@ -9,6 +9,15 @@ const DRY = args.includes('--dry');
 const force = args.includes('--force') ? args[args.indexOf('--force') + 1] : null;
 const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : Infinity;
 
+// .env padhna
+if (fs.existsSync(path.join(ROOT, '.env'))) {
+  for (const line of fs.readFileSync(path.join(ROOT, '.env'), 'utf-8').split('\n')) {
+    const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+}
+const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env;
+
 const VERSION = 2;
 const LOG_FILE = path.join(IMG_DIR, '_covers.json');
 const log = fs.existsSync(LOG_FILE) ? JSON.parse(fs.readFileSync(LOG_FILE, 'utf-8')) : {};
@@ -80,22 +89,29 @@ function buildPrompt(slug, folder, fm) {
     const tags = Array.isArray(fm.tags) ? fm.tags.slice(0, 4).join(', ') : '';
     const NOISE = /\b(ctet|cdp|chapter|lesson|part\d*|post\d*|\d+|guide|complete|master|in|hindi|vyakaran|grammar|tricks)\b/g;
     const words = slug.replace(/-/g, ' ').replace(NOISE, ' ').replace(/\s+/g, ' ').trim() || slug.replace(/-/g, ' ');
-    subject = `${SCENES[folder] || DEFAULT_SCENE}. Theme: ${words}${tags ? ` (${tags})` : ''}`;
+    subject = `${SCENES[folder] || DEFAULT_SCENE}. Theme of the article: ${words}${tags ? ` (${tags})` : ''}`;
   }
   return {
     seed: h % 2147483647,
-    prompt: `Blog cover illustration. ${subject}. ${style}, ${pal}, ${shot}, high quality, no text, no letters, no watermark`,
+    prompt: `Blog cover illustration. ${subject}. ${style}, ${pal}, ${shot}, high quality, ` +
+      'absolutely no text, no letters, no words, no numbers, no captions, no watermark, no logo.',
   };
 }
 
-// Free FLUX AI Generator (Direct 1200x675 image - no sharp required)
-async function downloadImage(prompt, seed) {
-  const encoded = encodeURIComponent(prompt);
-  const url = `https://image.pollinations.ai/prompt/${encoded}?model=flux&width=1200&height=675&seed=${seed}&nologo=true`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Status ${res.status}`);
-  const arrayBuffer = await res.arrayBuffer();
-  return Buffer.from(arrayBuffer);
+// Optimized Cloudflare FLUX Schnell (Steps: 4 to save neurons)
+async function generate(prompt) {
+  const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, steps: 4 }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.result?.image) {
+    const msg = data?.errors?.[0]?.message || JSON.stringify(data.errors || data);
+    throw new Error(msg);
+  }
+  return Buffer.from(data.result.image, 'base64');
 }
 
 // Posts dhoondhna
@@ -117,25 +133,45 @@ for (const dir of fs.readdirSync(POST_DIR, { withFileTypes: true })) {
 }
 
 if (!jobs.length) { console.log('Sab posts ki image pehle se hai. Kuch nahi karna.'); process.exit(0); }
+if (!DRY && (!CF_ACCOUNT_ID || !CF_API_TOKEN)) {
+  console.log('CF_ACCOUNT_ID / CF_API_TOKEN nahi mila, skip.');
+  process.exit(0);
+}
+
+// Sharp optional banaya hai, agar sharp nahi hua to bhi crash nahi hoga
+let sharp = null;
+try {
+  sharp = (await import('sharp')).default;
+} catch {
+  // sharp nahi hai to direct save karega
+}
 
 fs.mkdirSync(IMG_DIR, { recursive: true });
 let done = 0;
 
 for (const { slug, folder, fm } of jobs.slice(0, limit)) {
-  const { prompt, seed } = buildPrompt(slug, folder, fm);
+  const { prompt } = buildPrompt(slug, folder, fm);
   if (DRY) { console.log(`\n[${slug}]\n${prompt}`); continue; }
   try {
-    const buffer = await downloadImage(prompt, seed);
+    const raw = await generate(prompt);
     const out = path.join(IMG_DIR, `${slug}.jpg`);
-    fs.writeFileSync(out, buffer);
+    if (sharp) {
+      await sharp(raw).resize(1200, 675, { fit: 'cover' }).jpeg({ quality: 82 }).toFile(out);
+    } else {
+      fs.writeFileSync(out, raw);
+    }
     done++;
     log[slug] = VERSION;
     fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2) + '\n');
     console.log(`✔ ${slug}.jpg ban gayi!`);
-    await new Promise((r) => setTimeout(r, 1500));
   } catch (e) {
     console.error(`✘ ${slug}: ${e.message}`);
+    // Agar daily quota khatam ho jaye to script ruk jayegi (error spam nahi hoga)
+    if (/allocation|quota|limit|429|exceeded|4006/i.test(e.message)) {
+      console.log('\n⚠️ Cloudflare ka aaj ka free quota pura ho gaya hai. Baki images kal banengi.');
+      break;
+    }
   }
 }
 
-if (!DRY) console.log(`\n🎉 ${done} images successfully ban gayi hain!`);
+if (!DRY) console.log(`\n🎉 ${done} nayi images ban kar save ho gayi hain.`);

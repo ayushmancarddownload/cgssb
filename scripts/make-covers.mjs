@@ -37,6 +37,12 @@ if (fs.existsSync(path.join(ROOT, '.env'))) {
 }
 const { CF_ACCOUNT_ID, CF_API_TOKEN } = process.env;
 
+// Script ka version. Isse badhane par script ki banayi saari purani <slug>.jpg ek baar dobara banti hain.
+// (Aapki apni image .png/.webp ya kisi aur naam se ho to use kabhi nahi chhuta.)
+const VERSION = 2;
+const LOG_FILE = path.join(IMG_DIR, '_covers.json');
+const log = fs.existsSync(LOG_FILE) ? JSON.parse(fs.readFileSync(LOG_FILE, 'utf-8')) : {};
+
 // ---------- har subject ka drishya (scene) ----------
 const SCENES = {
   'hindi-grammar': 'an Indian student learning the Hindi language, open notebooks, ink pen, books and a warm study desk',
@@ -92,6 +98,8 @@ function front(text) {
 function hasImage(slug, image) {
   if (typeof image === 'string' && /^https?:\/\//i.test(image)) return true;
   const files = fs.existsSync(IMG_DIR) ? fs.readdirSync(IMG_DIR).map((f) => f.toLowerCase()) : [];
+  // script ki banayi purani image -> naye version par dobara banegi
+  if (files.includes(`${slug}.jpg`) && (log[slug] || 1) < VERSION) return false;
   if (typeof image === 'string' && image && files.includes(image.toLowerCase())) return true;
   return ['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif'].some((e) => files.includes(`${slug}.${e}`));
 }
@@ -113,6 +121,37 @@ function buildPrompt(slug, folder, fm) {
     prompt: `Blog cover illustration. ${subject}. ${style}, ${pal}, ${shot}, high quality, visually rich, ` +
       'absolutely no text, no letters, no words, no numbers, no captions, no watermark, no logo.',
   };
+}
+
+// Post padh kar topic ke hisaab se ek THOS drishya (scene) likhwata hai (Llama, Cloudflare free quota)
+async function writeScene(fm) {
+  const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/ai/run/@cf/meta/llama-3.1-8b-instruct-fast`;
+  const info = [
+    `Title: ${fm.title || ''}`,
+    `Summary: ${fm.summary || ''}`,
+    Array.isArray(fm.tags) ? `Tags: ${fm.tags.join(', ')}` : '',
+    fm.headings?.length ? `Sections: ${fm.headings.join(' | ')}` : '',
+  ].filter(Boolean).join('\n');
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      max_tokens: 160,
+      messages: [
+        { role: 'system', content:
+          'You design cover images for an Indian exam-preparation blog. The article may be in Hindi. ' +
+          'Read it and describe ONE concrete visual scene (40-70 words, English) that clearly shows THIS specific topic: ' +
+          'real objects, actions, a clear visual metaphor or a simple labelled-free diagram-like composition. ' +
+          'Use Indian context when people appear. Never ask for any text, letters, words, numbers, signs or real famous people. ' +
+          'Do not mention art style or colours. Reply with the scene description only.' },
+        { role: 'user', content: info },
+      ],
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  const txt = data?.result?.response;
+  if (!res.ok || !txt) throw new Error(JSON.stringify(data.errors || data).slice(0, 200));
+  return txt.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim().slice(0, 600);
 }
 
 async function generate(prompt, seed) {
@@ -137,7 +176,9 @@ for (const dir of fs.readdirSync(POST_DIR, { withFileTypes: true })) {
   for (const file of files) {
     if (!/\.(md|markdown)$/i.test(file)) continue;
     const slug = path.basename(file).replace(/\.(md|markdown)$/i, '');
-    const fm = front(fs.readFileSync(file, 'utf-8'));
+    const text = fs.readFileSync(file, 'utf-8');
+    const fm = front(text);
+    fm.headings = [...text.matchAll(/^#{2,3}\s+(.+)$/gm)].map((x) => x[1].replace(/[*_`#]/g, '').trim()).slice(0, 10);
     if (fm.draft === 'true') continue;
     if (force ? slug !== force : hasImage(slug, fm.image)) continue;
     jobs.push({ slug, folder, fm });
@@ -154,6 +195,10 @@ const sharp = DRY ? null : (await import('sharp')).default;
 fs.mkdirSync(IMG_DIR, { recursive: true });
 let done = 0;
 for (const { slug, folder, fm } of jobs.slice(0, limit)) {
+  if (!DRY && !fm.imagePrompt) {
+    try { fm.imagePrompt = await writeScene(fm); }
+    catch (e) { console.error(`(scene likhna fail, purana tarika use hoga) ${slug}: ${e.message}`); }
+  }
   const { prompt, seed } = buildPrompt(slug, folder, fm);
   if (DRY) { console.log(`\n[${slug}]\n${prompt}`); continue; }
   try {
@@ -161,7 +206,9 @@ for (const { slug, folder, fm } of jobs.slice(0, limit)) {
     const out = path.join(IMG_DIR, `${slug}.jpg`);
     await sharp(raw).resize(1200, 675, { fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true }).toFile(out);
     done++;
-    console.log(`✔ ${slug}.jpg`);
+    log[slug] = VERSION;
+    fs.writeFileSync(LOG_FILE, JSON.stringify(log, null, 2) + '\n');
+    console.log(`✔ ${slug}.jpg  <-  ${prompt.slice(0, 160)}...`);
   } catch (e) {
     console.error(`✘ ${slug}: ${e.message}`);
     if (/limit|quota|429|exceeded/i.test(e.message)) { console.error('Aaj ka free quota khatam. Kal phir chalayein.'); break; }

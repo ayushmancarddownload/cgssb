@@ -120,7 +120,7 @@ async function generate(prompt, seed) {
   const res = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${CF_API_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt, seed, steps: 6 }),
+    body: JSON.stringify({ prompt, steps: 6 }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.result?.image) throw new Error(JSON.stringify(data.errors || data).slice(0, 300));
